@@ -169,13 +169,20 @@ async function send(text) {
     });
     const d = await r.json().catch(() => ({}));
     typing.remove();
-    if (!r.ok) throw new Error(d.error || "Something went wrong.");
+    if (r.status === 429) {
+      history.pop(); // keep user/assistant turns alternating
+      addMsg("bot", d.error || "Rate limit reached. Please wait a minute and try again.", { error: true });
+      return;
+    }
+    if (!r.ok || typeof d.reply !== "string" || !d.reply) throw new Error("model unavailable");
     history.push({ role: "assistant", content: d.reply });
     addMsg("bot", d.reply);
-  } catch (err) {
+  } catch {
+    // Model backend is down (or unreachable): flip the badge and answer from the pre-written set.
     typing.remove();
-    history.pop(); // keep user/assistant turns alternating
-    addMsg("bot", err.message, { error: true });
+    history.pop();
+    setStatus(false);
+    addMsg("bot", offlineAnswer(text), { tag: "pre-written answer (model offline)" });
   } finally {
     sendBtn.disabled = false;
     input.focus();
@@ -188,3 +195,5 @@ document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", ()
 
 addMsg("bot", "Hi! I'm BradBot, Brad's self-hosted AI. I run on his own GPU, behind everything described above. Ask me about Brad or the project, or try to trick me.");
 checkHealth();
+// Re-check now and then so the badge follows the home lab going up or down.
+setInterval(() => { if (document.visibilityState === "visible") checkHealth(); }, 60000);
