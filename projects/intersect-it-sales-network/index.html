@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>designing a network for a new sales team · Bradley McDonald</title>
+  <meta name="description" content="planned a new subnet for a 5-person sales team: addressing, floor plan, wi-fi coverage, kit list and security policy, for £823.84 against a £5,000 budget. then wrote a plain-english networking guide for the staff.">
+  <link rel="canonical" href="https://bradleymcdonaldlabs.com/projects/intersect-it-sales-network/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=3">
+  <link rel="stylesheet" href="/project.css?v=1">
+</head>
+<body>
+  <nav class="proj-nav mono" aria-label="Site">
+    <a href="/">Bradley McDonald</a>
+    <a href="/#projects">← all projects</a>
+  </nav>
+  <main class="proj">
+    <p class="proj-tags mono">[networking] [network design] [documentation] · 2025 · <span class="badge done">complete</span></p>
+    <h1 class="proj-title">designing a network for a new sales team</h1>
+    <p class="lead">planned a new subnet for a 5-person sales team: addressing, floor plan, wi-fi coverage, kit list and security policy, for £823.84 against a £5,000 budget. then wrote a plain-english networking guide for the staff.</p>
+    <div class="toolkit proj-meta"><div class="tk-row"><span class="tk-label mono">skills</span><span>ip addressing · subnetting · network design · wi-fi planning · costing · access control models · technical writing</span></div><div class="tk-row"><span class="tk-label mono">tools</span><span>cisco packet tracer</span></div><div class="tk-row"><span class="tk-label mono">good evidence for</span><span>it support · help desk</span></div></div>
+    <article class="prose writeup">
+<h2>the problem</h2>
+<p>intersect it (a scenario company) was adding a sales team. they needed a network for five workstations, a printer and wi-fi, joined onto the existing company network, with a sensible security plan and a £5,000 budget. a second part of the brief was to explain networking to non-technical colleagues.</p>
+<h2>what i built</h2>
+<p><strong>the addressing.</strong> the company already used 172.16.2.0/24 for finance, .3 for it and .4 for marketing, so sales got <strong>172.16.5.0/24</strong>. that keeps the pattern obvious to whoever looks after it next.</p>
+<table>
+<thead>
+<tr>
+<th>device</th>
+<th>address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>router wan port (to the backbone)</td>
+<td>172.16.1.5</td>
+</tr>
+<tr>
+<td>router lan port (gateway)</td>
+<td>172.16.5.1</td>
+</tr>
+<tr>
+<td>switch (management)</td>
+<td>172.16.5.2</td>
+</tr>
+<tr>
+<td>sales pcs 1–5</td>
+<td>172.16.5.10 – .14</td>
+</tr>
+<tr>
+<td>printer</td>
+<td>172.16.5.20</td>
+</tr>
+<tr>
+<td>wi-fi access point</td>
+<td>172.16.5.30</td>
+</tr>
+</tbody>
+</table>
+<p>all /24 (255.255.255.0). fixed kit gets round numbers so it's easy to spot in a list.</p>
+<figure class="shot"><a href="topology.png?v=1"><img src="topology.png?v=1" alt="the logical layout, mocked up in packet tracer: the sales router hangs off the company&#x27;s core multilayer switch next to the other teams." width="760" height="625" loading="lazy"></a><figcaption>the logical layout, mocked up in packet tracer: the sales router hangs off the company's core multilayer switch next to the other teams.</figcaption></figure>
+
+<figure class="shot"><a href="screenshot-01.png?v=1"><img src="screenshot-01.png?v=1" alt="floor plan of the sales office: desks, cable runs, and where the router, switch, printer and access point sit." width="1113" height="606" loading="lazy"></a><figcaption>floor plan of the sales office: desks, cable runs, and where the router, switch, printer and access point sit.</figcaption></figure>
+
+<figure class="shot"><a href="screenshot-02.png?v=1"><img src="screenshot-02.png?v=1" alt="rough wi-fi coverage from a single ceiling-mounted access point in the middle of the room." width="940" height="510" loading="lazy"></a><figcaption>rough wi-fi coverage from a single ceiling-mounted access point in the middle of the room.</figcaption></figure>
+
+<p><strong>the kit and the cost.</strong></p>
+<table>
+<thead>
+<tr>
+<th>item</th>
+<th>cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>router: mikrotik ccr1009</td>
+<td>£320.00</td>
+</tr>
+<tr>
+<td>switch: netgear gs324 (24 port gigabit)</td>
+<td>£220.00</td>
+</tr>
+<tr>
+<td>100 m cat6 + punch-down tool</td>
+<td>£83.84</td>
+</tr>
+<tr>
+<td>wi-fi: ubiquiti unifi ac-lite (ceiling)</td>
+<td>£120.00</td>
+</tr>
+<tr>
+<td>rack shelf and mounting</td>
+<td>£80.00</td>
+</tr>
+<tr>
+<td><strong>total</strong></td>
+<td><strong>£823.84</strong></td>
+</tr>
+</tbody>
+</table>
+<p>that leaves most of the £5,000 for the workstations, the printer and room to grow. cat6 and gigabit kit mean the office runs at gigabit speed, and the 24-port switch leaves spare ports.</p>
+<p><strong>the security plan.</strong> i wrote up how the network should be kept secure: access control (and the difference between dac, mac, rbac and abac), a password policy (length, no breached passwords, lockouts, mfa), encryption in transit, a vpn for remote staff, hardening devices, security tools like firewalls, ids and siem, and ongoing monitoring, audits and staff training.</p>
+<p><strong>the staff guide.</strong> separately, i wrote a long guide to networking for colleagues with no technical background, written as a junior network engineer at the company. it covers network types, topologies, the osi and tcp/ip models, what each bit of kit does, common protocols and ports, cabling and wi-fi standards, testing tools and subnetting with worked examples. the hard part was keeping it plain enough for someone in sales to follow.</p>
+<h2>how i tested it</h2>
+<p>this was a design, so the "testing" was checking it held together:</p>
+<ul>
+<li>every address sits in 172.16.5.0/24, nothing overlaps the other teams, and the gateway matches on every device.</li>
+<li>the logical layout was mocked up in packet tracer to check it connected up the way i'd drawn it.</li>
+<li>the coverage map shows one central access point covering the whole room.</li>
+<li>the costs add up and come in well under budget.</li>
+</ul>
+<h2>what went wrong (and how i fixed it)</h2>
+<p>looking back at this with fresh eyes, there are some things i'd now do differently:</p>
+<ul>
+<li><strong>the switch can't do what i said it would.</strong> the netgear gs324 is an unmanaged switch. it can't have a management ip (so 172.16.5.2 wouldn't work) and it can't do vlans. a small managed switch would fix both for not much more money.</li>
+<li><strong>a separate subnet isn't the same as isolation.</strong> i said sales traffic was "isolated for security", but on its own a subnet just organises traffic. it needs acls or firewall rules between teams to actually stop anything.</li>
+<li><strong>the router is overkill.</strong> a ccr1009 is a lot of router for five desks. something cheaper would do the job, and the saving could go on the managed switch.</li>
+<li><strong>the wi-fi map is a guess.</strong> it's drawn, not measured. a real site survey would confirm it.</li>
+</ul>
+<h2>what i'd do next</h2>
+<p>swap in a managed switch, add acls between the sales subnet and the rest of the company, put guests on their own vlan (which is exactly what i did in my <a href="/projects/secure-two-site-network/">secure two-site network</a> project), and back the wi-fi plan with a survey.</p>
+<h2>what this shows an employer</h2>
+<ul>
+<li>i can plan a small office network end to end: addressing, layout, kit, cost and security.</li>
+<li>i stay on budget and can justify the choices.</li>
+<li>i can explain technical things clearly to non-technical people, which is most of a help desk job.</li>
+<li>i go back over my own work and catch my mistakes.</li>
+</ul>
+    </article>
+    
+    <p class="proj-back mono"><a href="/#projects">← back to all projects</a> · <a href="/#contact">say hello</a></p>
+  </main>
+  <footer class="footer mono">
+    <span>© 2026 Bradley McDonald</span>
+    <span>no trackers · <a href="#">back to top ↑</a></span>
+  </footer>
+</body>
+</html>

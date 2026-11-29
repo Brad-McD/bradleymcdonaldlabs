@@ -26,7 +26,7 @@
 <h2>the problem</h2>
 <p>the brief was a small company with a head office and a new branch. the branch needed staff wi-fi and guest wi-fi, a shared printer, and internet access, and guests must not be able to see anything on the staff side. both sites connect through an isp, which is simulated inside packet tracer too.</p>
 <h2>what i built</h2>
-<figure class="shot"><a href="topology.png?v=1"><img src="topology.png?v=1" alt="the whole network, redrawn from the configs saved in the .pkt file." width="1200" height="750" loading="lazy"></a><figcaption>the whole network, redrawn from the configs saved in the .pkt file.</figcaption></figure>
+<figure class="shot"><a href="topology.png?v=1"><img src="topology.png?v=1" alt="the whole network, redrawn from the configs saved in the .pkt file." width="1600" height="1000" loading="lazy"></a><figcaption>the whole network, redrawn from the configs saved in the .pkt file.</figcaption></figure>
 
 <p><strong>head office.</strong> a wireless router, a core switch and three department switches (it, sales, finance, three pcs each, all on dhcp) and a server at 192.168.1.10.</p>
 <p><strong>branch office.</strong> this is where most of the work went.</p>
@@ -46,7 +46,7 @@
 <p>i also planned a set of checks: <code>show vlan brief</code>, <code>show ip int brief</code>, <code>show ip dhcp binding</code>, the acl itself, nat translations, a ping from guest to staff (should fail) and from staff to the printer (should work).</p>
 <p>here's the honest bit: i didn't screenshot any of that, so i can't prove the results now. that's a mistake i won't repeat. a test with no evidence is just a claim. re-running these checks and capturing the output is the first job once packet tracer is installed again.</p>
 <h2>what went wrong (and how i fixed it)</h2>
-<figure class="shot"><a href="screenshot-01.png?v=1"><img src="screenshot-01.png?v=1" alt="how i traced the wan fault, step by step." width="1200" height="750" loading="lazy"></a><figcaption>how i traced the wan fault, step by step.</figcaption></figure>
+<figure class="shot"><a href="screenshot-01.png?v=1"><img src="screenshot-01.png?v=1" alt="how i traced the wan fault, step by step." width="1600" height="400" loading="lazy"></a><figcaption>how i traced the wan fault, step by step.</figcaption></figure>
 
 <p>the branch router's wan port (fa0/0) sat at <strong>up/down</strong>: the port was on but nothing was talking back. every other link was green, so the problem was between the router and the modem.</p>
 <p>i worked through it in order: cabling, then the interface config (<code>ip address dhcp</code>, <code>no shutdown</code>), then the modem settings. all fine. the actual cause was the modem's interface module. it had a gigabit module (<code>PT-Modem-NM-1CGE</code>) facing a fast ethernet router port. i swapped it for the fast ethernet module (<code>PT-Modem-NM-1CE</code>), the link came straight up/up and the router got its dhcp address from the isp.</p>
@@ -69,7 +69,7 @@
 <li>i review my own work honestly and can explain what i'd change and why.</li>
 </ul>
     </article>
-    <aside class="downloads"><h2 class="mini-h mono">files</h2><p><strong>packet tracer file:</strong> <code>secure-two-site-network.pkt</code>, saved in packet tracer 8.2.2 (open it in 8.2.2 or newer). to try it: from a guest laptop, ping a staff laptop (should fail), then ping the isp web server (should work).</p><p class="dl-row"><a class="dl mono" href="secure-two-site-network.pkt" download>download .pkt ↓ <small>0 kb</small></a></p></aside>
+    <aside class="downloads"><h2 class="mini-h mono">files</h2><p><strong>packet tracer file:</strong> <code>secure-two-site-network.pkt</code>, saved in packet tracer 8.2.2 (open it in 8.2.2 or newer). to try it: from a guest laptop, ping a staff laptop (should fail), then ping the isp web server (should work).</p><p class="dl-row"><a class="dl mono" href="secure-two-site-network.pkt" download>download .pkt ↓ <small>150 kb</small></a></p></aside>
     <p class="proj-back mono"><a href="/#projects">← back to all projects</a> · <a href="/#contact">say hello</a></p>
   </main>
   <footer class="footer mono">

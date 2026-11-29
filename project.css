@@ -51,3 +51,8 @@
 .dl:hover { background: var(--red); color: var(--paper-2); }
 .dl small { opacity: .7; }
 .proj-back { margin-top: 40px; font-size: 13px; }
+.writeup blockquote {
+  margin: 0 0 1.6em; padding: 12px 16px; background: var(--card); border-left: 3px solid var(--amber);
+  font-size: 16px; color: var(--ink-2);
+}
+.writeup blockquote p { margin: 0; }
