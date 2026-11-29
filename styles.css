@@ -172,6 +172,8 @@ main { max-width: 900px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
 .fact:hover { transform: rotate(0) translateY(-3px); }
 .fact-ico { font-size: 11px; color: var(--red); }
 .fact p { margin: 6px 0 0; font-size: 16.5px; line-height: 1.45; }
+.fact-badge { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; margin-top: 8px; background: #242c41; }
+.fact-badge img { display: block; width: 140px; height: auto; }
 .fact-img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; margin-top: 8px; background: #d9d2c1; filter: saturate(.92) contrast(1.02); }
 
 /* ===== More projects (cards reuse .fact) ===== */
