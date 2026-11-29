@@ -53,7 +53,7 @@
 <p><strong>a separate data drive.</strong> i shrank the c: drive to make a 5 gb e: drive for shared work, then used group policy to hide c: from everyone who doesn't need it. staff only ever see e:.</p>
 <p><strong>folder permissions.</strong> the sales data folder only lets administrators and managers in. staff are explicitly denied read, write and delete.</p>
 <p><strong>password and lockout policy.</strong></p>
-<figure class="shot"><a href="screenshot-01.png?v=1"><img src="screenshot-01.png?v=1" alt="the local security policy: 10-character minimum, 10 passwords remembered, lockout after 10 bad attempts." width="1616" height="654" loading="lazy"></a><figcaption>the local security policy: 10-character minimum, 10 passwords remembered, lockout after 10 bad attempts.</figcaption></figure>
+<figure class="shot"><a href="screenshot-01.png?v=2"><img src="screenshot-01.png?v=2" alt="the local security policy: 10-character minimum, 10 passwords remembered, lockout after 10 bad attempts." width="1616" height="654" loading="lazy"></a><figcaption>the local security policy: 10-character minimum, 10 passwords remembered, lockout after 10 bad attempts.</figcaption></figure>
 
 <ul>
 <li>minimum length 10, and the last 10 passwords remembered so nobody can cycle <code>Password1</code> to <code>Password2</code>.</li>
@@ -63,12 +63,12 @@
 </ul>
 <p><strong>group policy restrictions.</strong> staff accounts can't open control panel or pc settings, the run box is removed from the start menu, and command prompt is disabled.</p>
 <p><strong>auditing.</strong> successful and failed logons are logged, and so is anyone opening the sensitive files, so an admin can check event viewer and see who tried what and when.</p>
-<figure class="shot"><a href="screenshot-03.png?v=1"><img src="screenshot-03.png?v=1" alt="logging logon attempts, and hiding the c: drive from staff." width="1616" height="906" loading="lazy"></a><figcaption>logging logon attempts, and hiding the c: drive from staff.</figcaption></figure>
+<figure class="shot"><a href="screenshot-03.png?v=2"><img src="screenshot-03.png?v=2" alt="logging logon attempts, and hiding the c: drive from staff." width="1616" height="906" loading="lazy"></a><figcaption>logging logon attempts, and hiding the c: drive from staff.</figcaption></figure>
 
 <p><strong>sign-in.</strong> windows hello for business is switched on, with the organisation forcing a pin change. for online microsoft accounts i set up two-step verification and the microsoft authenticator app with number matching. windows defender firewall stays on for every profile.</p>
 <h2>how i tested it</h2>
 <p>i wrote 21 tests, each tied to the risk it covers, with the expected result written down before running it. 17 were about the laptops and 4 about the network.</p>
-<figure class="shot"><a href="screenshot-02.png?v=1"><img src="screenshot-02.png?v=1" alt="six of the tests: every one of these is windows saying no, which is the point." width="1616" height="1237" loading="lazy"></a><figcaption>six of the tests: every one of these is windows saying no, which is the point.</figcaption></figure>
+<figure class="shot"><a href="screenshot-02.png?v=2"><img src="screenshot-02.png?v=2" alt="six of the tests: every one of these is windows saying no, which is the point." width="1616" height="1237" loading="lazy"></a><figcaption>six of the tests: every one of these is windows saying no, which is the point.</figcaption></figure>
 
 <ul>
 <li>a password that's too short, or one i'd used before: rejected.</li>

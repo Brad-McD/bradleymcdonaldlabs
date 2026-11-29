@@ -42,7 +42,7 @@ Write-ups of my Level 3 coursework (2025), each with its own page under [`projec
 
 - [Secure two-site network in Packet Tracer](projects/secure-two-site-network/): staff and guest VLANs, an ACL between them, DHCP and NAT, and a WAN fault traced to a hardware mismatch. Includes the `.pkt` file.
 - [Locking down the store's Windows laptops](projects/windows-laptop-hardening/): accounts, folder permissions, password and lockout policy, Group Policy restrictions, auditing and MFA, with 21 tests to prove it.
-- [Designing a network for a new sales team](projects/intersect-it-sales-network/): addressing, floor plan, Wi-Fi and a security plan for £823.84 against a £5,000 budget.
+- [Designing a network for a new sales team](projects/intersect-it-sales-network/): addressing, floor plan, Wi-Fi and a security plan, with £823.84 of network kit (workstations and printer costed separately) inside a £5,000 budget.
 - [Planning a penetration test against a fictional company](projects/techpoint-pentest-plan/): a seven-day test plan and a scored risk register from a classroom simulation.
 - [Network threats explained for office staff](projects/network-threats-report/): threats and the controls that stop them, written for non-technical readers.
 

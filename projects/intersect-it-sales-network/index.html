@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>designing a network for a new sales team · Bradley McDonald</title>
-  <meta name="description" content="planned a new subnet for a 5-person sales team: addressing, floor plan, wi-fi coverage, kit list and security policy, for £823.84 against a £5,000 budget. then wrote a plain-english networking guide for the staff.">
+  <meta name="description" content="planned a new subnet for a 5-person sales team: addressing, floor plan, wi-fi coverage, network kit (£823.84, before workstations and printer) and security policy, within a £5,000 budget. then wrote a plain-english networking guide for the staff.">
   <link rel="canonical" href="https://bradleymcdonaldlabs.com/projects/intersect-it-sales-network/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@
   <main class="proj">
     <p class="proj-tags mono">[networking] [network design] [documentation] · 2025 · <span class="badge done">complete</span></p>
     <h1 class="proj-title">designing a network for a new sales team</h1>
-    <p class="lead">planned a new subnet for a 5-person sales team: addressing, floor plan, wi-fi coverage, kit list and security policy, for £823.84 against a £5,000 budget. then wrote a plain-english networking guide for the staff.</p>
+    <p class="lead">planned a new subnet for a 5-person sales team: addressing, floor plan, wi-fi coverage, network kit (£823.84, before workstations and printer) and security policy, within a £5,000 budget. then wrote a plain-english networking guide for the staff.</p>
     <div class="toolkit proj-meta"><div class="tk-row"><span class="tk-label mono">skills</span><span>ip addressing · subnetting · network design · wi-fi planning · costing · access control models · technical writing</span></div><div class="tk-row"><span class="tk-label mono">tools</span><span>cisco packet tracer</span></div><div class="tk-row"><span class="tk-label mono">good evidence for</span><span>it support · help desk</span></div></div>
     <article class="prose writeup">
 <h2>the problem</h2>
@@ -62,13 +62,13 @@
 </tbody>
 </table>
 <p>all /24 (255.255.255.0). fixed kit gets round numbers so it's easy to spot in a list.</p>
-<figure class="shot"><a href="topology.png?v=1"><img src="topology.png?v=1" alt="the logical layout, mocked up in packet tracer: the sales router hangs off the company&#x27;s core multilayer switch next to the other teams." width="760" height="625" loading="lazy"></a><figcaption>the logical layout, mocked up in packet tracer: the sales router hangs off the company's core multilayer switch next to the other teams.</figcaption></figure>
+<figure class="shot"><a href="topology.png?v=2"><img src="topology.png?v=2" alt="the logical layout, mocked up in packet tracer: the sales router hangs off the company&#x27;s core multilayer switch next to the other teams." width="760" height="625" loading="lazy"></a><figcaption>the logical layout, mocked up in packet tracer: the sales router hangs off the company's core multilayer switch next to the other teams.</figcaption></figure>
 
-<figure class="shot"><a href="screenshot-01.png?v=1"><img src="screenshot-01.png?v=1" alt="floor plan of the sales office: desks, cable runs, and where the router, switch, printer and access point sit." width="1113" height="606" loading="lazy"></a><figcaption>floor plan of the sales office: desks, cable runs, and where the router, switch, printer and access point sit.</figcaption></figure>
+<figure class="shot"><a href="screenshot-01.png?v=2"><img src="screenshot-01.png?v=2" alt="floor plan of the sales office: desks, cable runs, and where the router, switch, printer and access point sit." width="1113" height="606" loading="lazy"></a><figcaption>floor plan of the sales office: desks, cable runs, and where the router, switch, printer and access point sit.</figcaption></figure>
 
-<figure class="shot"><a href="screenshot-02.png?v=1"><img src="screenshot-02.png?v=1" alt="rough wi-fi coverage from a single ceiling-mounted access point in the middle of the room." width="940" height="510" loading="lazy"></a><figcaption>rough wi-fi coverage from a single ceiling-mounted access point in the middle of the room.</figcaption></figure>
+<figure class="shot"><a href="screenshot-02.png?v=2"><img src="screenshot-02.png?v=2" alt="rough wi-fi coverage from a single ceiling-mounted access point in the middle of the room." width="940" height="510" loading="lazy"></a><figcaption>rough wi-fi coverage from a single ceiling-mounted access point in the middle of the room.</figcaption></figure>
 
-<p><strong>the kit and the cost.</strong></p>
+<p><strong>the network kit and its cost.</strong> this covers the networking side only. the workstations and the printer are costed separately and aren't in this table.</p>
 <table>
 <thead>
 <tr>
@@ -98,12 +98,12 @@
 <td>£80.00</td>
 </tr>
 <tr>
-<td><strong>total</strong></td>
+<td><strong>network kit total</strong></td>
 <td><strong>£823.84</strong></td>
 </tr>
 </tbody>
 </table>
-<p>that leaves most of the £5,000 for the workstations, the printer and room to grow. cat6 and gigabit kit mean the office runs at gigabit speed, and the 24-port switch leaves spare ports.</p>
+<p>the rest of the £5,000 covers the five workstations, the printer and room to grow, so £823.84 is the network's share, not the cost of the whole office. cat6 and gigabit kit mean the office runs at gigabit speed, and the 24-port switch leaves spare ports.</p>
 <p><strong>the security plan.</strong> i wrote up how the network should be kept secure: access control (and the difference between dac, mac, rbac and abac), a password policy (length, no breached passwords, lockouts, mfa), encryption in transit, a vpn for remote staff, hardening devices, security tools like firewalls, ids and siem, and ongoing monitoring, audits and staff training.</p>
 <p><strong>the staff guide.</strong> separately, i wrote a long guide to networking for colleagues with no technical background, written as a junior network engineer at the company. it covers network types, topologies, the osi and tcp/ip models, what each bit of kit does, common protocols and ports, cabling and wi-fi standards, testing tools and subnetting with worked examples. the hard part was keeping it plain enough for someone in sales to follow.</p>
 <h2>how i tested it</h2>
@@ -112,7 +112,7 @@
 <li>every address sits in 172.16.5.0/24, nothing overlaps the other teams, and the gateway matches on every device.</li>
 <li>the logical layout was mocked up in packet tracer to check it connected up the way i'd drawn it.</li>
 <li>the coverage map shows one central access point covering the whole room.</li>
-<li>the costs add up and come in well under budget.</li>
+<li>the network kit costs add up and leave room in the budget for the workstations and printer.</li>
 </ul>
 <h2>what went wrong (and how i fixed it)</h2>
 <p>looking back at this with fresh eyes, there are some things i'd now do differently:</p>
@@ -127,7 +127,7 @@
 <h2>what this shows an employer</h2>
 <ul>
 <li>i can plan a small office network end to end: addressing, layout, kit, cost and security.</li>
-<li>i stay on budget and can justify the choices.</li>
+<li>i can cost a network, keep it within budget alongside the rest of the kit, and justify the choices.</li>
 <li>i can explain technical things clearly to non-technical people, which is most of a help desk job.</li>
 <li>i go back over my own work and catch my mistakes.</li>
 </ul>
