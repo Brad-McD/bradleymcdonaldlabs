@@ -16,6 +16,7 @@ const BADGE_TEXT = { done: "complete", progress: "in progress", live: "live" };
 
 /* Pre-written answers, used when the home lab is offline */
 const OFFLINE_ANSWERS = [
+  { match: /else|other|more project|network|packet|cisco|vlan|pentest|penetration|threat|coursework|level 3/i, text: "Beyond BradBot, Brad has four Level 3 projects written up in the \"more projects\" section:\n\n• Secure two-site network: built in Cisco Packet Tracer with separate staff and guest VLANs, an ACL that stops guest Wi-Fi reaching staff, DHCP and NAT. He traced a stubborn WAN fault to a modem hardware mismatch.\n• Intersect IT sales network: a network design for a five-person sales team (addressing, floor plan, Wi-Fi and security plan) for £823.84 against a £5,000 budget, plus a beginner's networking guide for non-technical staff.\n• TechPoint pentest plan: a seven-day penetration test planned against a fictional company as a \"loud\" tester called Console Cowboy, with the simulated findings turned into a scored risk register with fixes.\n• Network threats report: a staff-friendly report on threats like DDoS, phishing and rogue access points, and the controls that stop them, including SPF, DKIM and DMARC for email." },
   { match: /secur|protect|safe|key/i, text: "Your browser never sees an API key. Messages go to a Cloudflare server-side function, which adds a scoped, rate-limited LiteLLM key and sends them through a Cloudflare Tunnel to Brad's home lab. Wazuh monitors the whole thing." },
   { match: /project|built|how|stack|work/i, text: "It's a self-hosted LLM (Mistral-7B on vLLM) behind a LiteLLM gateway, exposed safely through Cloudflare Tunnel and monitored with Wazuh. Brad built it in six phases. The build log is just above." },
   { match: /hire|brad|why|who/i, text: "Brad is CompTIA Security+ certified with Level 3 qualifications in Cybersecurity and Networking. He's after IT Support, Help Desk or SOC L1 roles around Manchester. He learns by building real systems, like this one, and writing up what breaks." },
@@ -139,7 +140,7 @@ async function checkHealth() {
 
 function offlineAnswer(q) {
   const hit = OFFLINE_ANSWERS.find((a) => a.match.test(q));
-  return hit ? hit.text : "The live model is offline right now (Brad's PC is probably off). Try asking about the project, how it's secured, or why you should hire Brad.";
+  return hit ? hit.text : "The live model is offline right now (Brad's PC is probably off). Try asking about the project, how it's secured, what else Brad has built, or why you should hire Brad.";
 }
 
 async function send(text) {

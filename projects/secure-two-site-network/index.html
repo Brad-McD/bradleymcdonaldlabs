@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>secure two-site network in packet tracer · Bradley McDonald</title>
+  <meta name="description" content="a head office and a branch joined through a simulated isp, with separate staff and guest vlans, an acl that stops guest wi-fi reaching staff, dhcp, nat and a wan fault i had to trace to the hardware.">
+  <link rel="canonical" href="https://bradleymcdonaldlabs.com/projects/secure-two-site-network/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=3">
+  <link rel="stylesheet" href="/project.css?v=1">
+</head>
+<body>
+  <nav class="proj-nav mono" aria-label="Site">
+    <a href="/">Bradley McDonald</a>
+    <a href="/#projects">← all projects</a>
+  </nav>
+  <main class="proj">
+    <p class="proj-tags mono">[networking] [packet tracer] [cisco] · 2025 · <span class="badge done">complete</span></p>
+    <h1 class="proj-title">secure two-site network in packet tracer</h1>
+    <p class="lead">a head office and a branch joined through a simulated isp, with separate staff and guest vlans, an acl that stops guest wi-fi reaching staff, dhcp, nat and a wan fault i had to trace to the hardware.</p>
+    <div class="toolkit proj-meta"><div class="tk-row"><span class="tk-label mono">skills</span><span>vlans · inter-vlan routing (svis) · extended acls · dhcp · nat overload · static routing · port hardening · troubleshooting</span></div><div class="tk-row"><span class="tk-label mono">tools</span><span>cisco packet tracer 8.2.2</span></div><div class="tk-row"><span class="tk-label mono">good evidence for</span><span>it support · help desk</span></div></div>
+    <article class="prose writeup">
+<h2>the problem</h2>
+<p>the brief was a small company with a head office and a new branch. the branch needed staff wi-fi and guest wi-fi, a shared printer, and internet access, and guests must not be able to see anything on the staff side. both sites connect through an isp, which is simulated inside packet tracer too.</p>
+<h2>what i built</h2>
+<figure class="shot"><a href="topology.png?v=1"><img src="topology.png?v=1" alt="the whole network, redrawn from the configs saved in the .pkt file." width="1200" height="750" loading="lazy"></a><figcaption>the whole network, redrawn from the configs saved in the .pkt file.</figcaption></figure>
+
+<p><strong>head office.</strong> a wireless router, a core switch and three department switches (it, sales, finance, three pcs each, all on dhcp) and a server at 192.168.1.10.</p>
+<p><strong>branch office.</strong> this is where most of the work went.</p>
+<ul>
+<li>an edge router (a cisco 2811 i called <code>R-EDGE</code>) faces the isp. it does nat overload, so every inside address shares the one public address on its wan port.</li>
+<li>behind it, a 3560 multilayer switch (<code>L3-3560</code>) does the internal routing. the two are joined by a small routed /30 link (10.99.99.0/30), and the switch sends anything it doesn't know about to the router.</li>
+<li><strong>vlan 10 · staff</strong> (192.168.10.0/24): staff laptops, the staff wi-fi access point and the printer.</li>
+<li><strong>vlan 20 · guest</strong> (192.168.20.0/24): the guest wi-fi access point only.</li>
+<li>the 3560 hands out addresses for both vlans by dhcp, keeping .1 to .20 back for gateways and kit with fixed addresses.</li>
+<li>an extended acl called <code>GUEST_OUT</code> sits inbound on the guest vlan. it drops anything from guest to staff, lets guest traffic out to the internet, and still allows the dhcp requests guests need to get an address.</li>
+<li>unused switch ports (fa0/8 to fa0/23) are shut down so nobody can plug in and land on a vlan, and the access ports use portfast so devices come up quickly.</li>
+<li>both wi-fi networks use a passphrase.</li>
+</ul>
+<p><strong>simulated isp.</strong> a 2911 router with dns/dhcp servers and a web server, and a cable modem at each site.</p>
+<h2>how i tested it</h2>
+<p>the main test i documented properly was the wan link (below): checking the interface status went from up/down to up/up and that the router picked up its address from the isp.</p>
+<p>i also planned a set of checks: <code>show vlan brief</code>, <code>show ip int brief</code>, <code>show ip dhcp binding</code>, the acl itself, nat translations, a ping from guest to staff (should fail) and from staff to the printer (should work).</p>
+<p>here's the honest bit: i didn't screenshot any of that, so i can't prove the results now. that's a mistake i won't repeat. a test with no evidence is just a claim. re-running these checks and capturing the output is the first job once packet tracer is installed again.</p>
+<h2>what went wrong (and how i fixed it)</h2>
+<figure class="shot"><a href="screenshot-01.png?v=1"><img src="screenshot-01.png?v=1" alt="how i traced the wan fault, step by step." width="1200" height="750" loading="lazy"></a><figcaption>how i traced the wan fault, step by step.</figcaption></figure>
+
+<p>the branch router's wan port (fa0/0) sat at <strong>up/down</strong>: the port was on but nothing was talking back. every other link was green, so the problem was between the router and the modem.</p>
+<p>i worked through it in order: cabling, then the interface config (<code>ip address dhcp</code>, <code>no shutdown</code>), then the modem settings. all fine. the actual cause was the modem's interface module. it had a gigabit module (<code>PT-Modem-NM-1CGE</code>) facing a fast ethernet router port. i swapped it for the fast ethernet module (<code>PT-Modem-NM-1CE</code>), the link came straight up/up and the router got its dhcp address from the isp.</p>
+<p>the lesson: if the config looks right and the link still won't come up, stop re-typing commands and check the physical layer.</p>
+<h2>what i'd do next</h2>
+<p>going back through the saved configs for this write-up, i found a few things i'd fix. i'm leaving them here on purpose, because spotting them is part of the learning.</p>
+<ol>
+<li><strong>evidence.</strong> re-run every check above and screenshot the output for this page.</li>
+<li><strong>nat is set the wrong way round.</strong> <code>R-EDGE</code> has <code>ip nat inside</code> on both ports. the wan port (fa0/0) should be <code>ip nat outside</code>, otherwise nothing actually gets translated.</li>
+<li><strong>no device hardening.</strong> no <code>enable secret</code>, no ssh, no login banners, no <code>service password-encryption</code>, and a few devices still have default hostnames.</li>
+<li><strong>no firewall.</strong> the brief mentioned an asa and i didn't get to it.</li>
+<li><strong>tidy-up.</strong> dhcp pools are set up on both the router and the 3560 (only the 3560 should do it), port fa0/7 is in the guest vlan but not shut down, and there's a leftover vlan 30 in the acl and nat list.</li>
+<li><strong>isp routing.</strong> the isp router has static routes to private 192.168.x ranges, some pointing at network addresses instead of next hops. with nat at each site, the isp shouldn't need routes to private ranges at all. i think those routes are also why the nat mistake never showed up: traffic got through by plain routing, so it looked like nat was working.</li>
+<li><strong>head office is one flat network.</strong> it would get the same vlan treatment as the branch.</li>
+</ol>
+<h2>what this shows an employer</h2>
+<ul>
+<li>i can build and segment a small network from scratch: vlans, dhcp, inter-vlan routing, nat and acls.</li>
+<li>i troubleshoot in a logical order and find the real cause, not just a workaround.</li>
+<li>i review my own work honestly and can explain what i'd change and why.</li>
+</ul>
+    </article>
+    <aside class="downloads"><h2 class="mini-h mono">files</h2><p><strong>packet tracer file:</strong> <code>secure-two-site-network.pkt</code>, saved in packet tracer 8.2.2 (open it in 8.2.2 or newer). to try it: from a guest laptop, ping a staff laptop (should fail), then ping the isp web server (should work).</p><p class="dl-row"><a class="dl mono" href="secure-two-site-network.pkt" download>download .pkt ↓ <small>0 kb</small></a></p></aside>
+    <p class="proj-back mono"><a href="/#projects">← back to all projects</a> · <a href="/#contact">say hello</a></p>
+  </main>
+  <footer class="footer mono">
+    <span>© 2026 Bradley McDonald</span>
+    <span>no trackers · <a href="#">back to top ↑</a></span>
+  </footer>
+</body>
+</html>
