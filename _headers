@@ -6,3 +6,9 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Cross-Origin-Opener-Policy: same-origin
+
+# Original coursework PDFs: swap the site CSP for one that lets the browser's
+# built-in PDF viewer render them (object-src 'none' can block it in Chrome).
+/projects/*/original.pdf
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; object-src 'self'; frame-ancestors 'none'
