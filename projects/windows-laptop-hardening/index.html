@@ -26,7 +26,7 @@
 <h2>the problem</h2>
 <p>this is the other half of my <a href="/projects/secure-two-site-network/">secure two-site network</a> project. the network kept guests away from staff, but the brief also asked for secure access controls on the devices themselves: a new store with a manager, an it technician and sales staff all sharing laptops, where sales staff shouldn't see financial or sensitive files and nobody should be able to switch off the protections.</p>
 <h2>what i built</h2>
-<p>i worked on a real windows machine rather than in packet tracer, because these are settings on the laptop, not the network.</p>
+<p>these are settings on the laptop, not the network, so packet tracer couldn't do them. i built a windows virtual machine, installed windows on it, created every account and configured everything there, so each setting was tested on a real os without touching my own pc.</p>
 <p><strong>accounts and groups.</strong> a standard account for each person for daily use, with admin rights kept to the it account. i set up director, manager and staff groups so permissions follow the role, not the person:</p>
 <table>
 <thead>
@@ -94,7 +94,7 @@
 </ul>
 <h2>what this shows an employer</h2>
 <ul>
-<li>i can set up and lock down windows machines the way a small business needs: accounts, groups, permissions and policy.</li>
+<li>i can build a windows vm from scratch, then set up and lock down windows machines the way a small business needs: accounts, groups, permissions and policy.</li>
 <li>i understand why each setting is there, and where the balance is between security and people getting their work done.</li>
 <li>i test what i configure, write down the expected result first, and keep the evidence.</li>
 <li>this is day-to-day help desk work: password resets, locked-out accounts and "why can't i open this folder?"</li>
