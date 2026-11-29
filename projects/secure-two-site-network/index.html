@@ -41,10 +41,20 @@
 <li>both wi-fi networks use a passphrase.</li>
 </ul>
 <p><strong>simulated isp.</strong> a 2911 router with dns/dhcp servers and a web server, and a cable modem at each site.</p>
+<p><strong>planning and budget.</strong> before building anything i researched isps, laptops, printers, switches, firewalls and access points, then picked a kit list for the branch: business broadband, a small firewall appliance, an 8-port poe smart switch that can do vlans, one wi-fi 6 access point for both networks, four laptops, a multifunction printer and windows 11 pro licences. it came to <strong>£3,682.80 against a £4,000 budget</strong>, with the last £317.20 kept back as contingency. the work was planned over two weeks in ganttproject.</p>
+<p><strong>the laptops.</strong> the staff laptops got their own lockdown (accounts, permissions, group policy, auditing and mfa), written up separately in <a href="/projects/windows-laptop-hardening/">locking down the laptops</a>.</p>
 <h2>how i tested it</h2>
-<p>the main test i documented properly was the wan link (below): checking the interface status went from up/down to up/up and that the router picked up its address from the isp.</p>
-<p>i also planned a set of checks: <code>show vlan brief</code>, <code>show ip int brief</code>, <code>show ip dhcp binding</code>, the acl itself, nat translations, a ping from guest to staff (should fail) and from staff to the printer (should work).</p>
-<p>here's the honest bit: i didn't screenshot any of that, so i can't prove the results now. that's a mistake i won't repeat. a test with no evidence is just a claim. re-running these checks and capturing the output is the first job once packet tracer is installed again.</p>
+<p>the first test was the wan link (see the fault below): checking the interface status went from up/down to up/up and that the router picked up its address from the isp.</p>
+<p>then i tested it from the devices themselves and screenshotted every result in my implementation document:</p>
+<figure class="shot"><a href="screenshot-02.png?v=1"><img src="screenshot-02.png?v=1" alt="six of the checks: guest blocked from staff, everything else working as it should." width="1616" height="1710" loading="lazy"></a><figcaption>six of the checks: guest blocked from staff, everything else working as it should.</figcaption></figure>
+
+<ul>
+<li><strong>guest to staff: blocked.</strong> a guest laptop pinging the manager's laptop gets "destination host unreachable" from the guest gateway. that's the acl doing its job.</li>
+<li><strong>guest to the router: works.</strong> guests are only cut off from the staff side.</li>
+<li><strong>staff to staff, and staff to the company intranet: works.</strong></li>
+<li><strong>dhcp: right range on each vlan.</strong> a staff laptop gets 192.168.10.x, a guest laptop gets 192.168.20.x, each with the right gateway.</li>
+</ul>
+<p>a test with no evidence is just a claim, so every one of these has a screenshot behind it.</p>
 <h2>what went wrong (and how i fixed it)</h2>
 <figure class="shot"><a href="screenshot-01.png?v=1"><img src="screenshot-01.png?v=1" alt="how i traced the wan fault, step by step." width="1600" height="400" loading="lazy"></a><figcaption>how i traced the wan fault, step by step.</figcaption></figure>
 
@@ -54,12 +64,13 @@
 <h2>what i'd do next</h2>
 <p>going back through the saved configs for this write-up, i found a few things i'd fix. i'm leaving them here on purpose, because spotting them is part of the learning.</p>
 <ol>
-<li><strong>evidence.</strong> re-run every check above and screenshot the output for this page.</li>
+<li><strong>switch-side evidence.</strong> the screenshots above prove the results from the laptops. next time i'd also capture <code>show ip dhcp binding</code>, the acl hit counts and <code>show ip nat translations</code> from the devices, which prove <em>why</em> it works.</li>
 <li><strong>nat is set the wrong way round.</strong> <code>R-EDGE</code> has <code>ip nat inside</code> on both ports. the wan port (fa0/0) should be <code>ip nat outside</code>, otherwise nothing actually gets translated.</li>
-<li><strong>no device hardening.</strong> no <code>enable secret</code>, no ssh, no login banners, no <code>service password-encryption</code>, and a few devices still have default hostnames.</li>
-<li><strong>no firewall.</strong> the brief mentioned an asa and i didn't get to it.</li>
+<li><strong>no device hardening.</strong> no <code>enable secret</code>, no ssh, no login banners, no <code>service password-encryption</code>, and a few devices still have default hostnames. my original write-up says the router had ssh for remote management, but the saved config doesn't, so that claim didn't make it into the build.</li>
+<li><strong>no firewall.</strong> i budgeted for a firewall appliance and the brief mentioned an asa, but i didn't model one in packet tracer.</li>
 <li><strong>tidy-up.</strong> dhcp pools are set up on both the router and the 3560 (only the 3560 should do it), port fa0/7 is in the guest vlan but not shut down, and there's a leftover vlan 30 in the acl and nat list.</li>
 <li><strong>isp routing.</strong> the isp router has static routes to private 192.168.x ranges, some pointing at network addresses instead of next hops. with nat at each site, the isp shouldn't need routes to private ranges at all. i think those routes are also why the nat mistake never showed up: traffic got through by plain routing, so it looked like nat was working.</li>
+<li><strong>my ip table had mistakes.</strong> the table in my original write-up gave the printer and the staff access point 192.168.10.1, which is the staff gateway. in the build the printer actually got 192.168.10.21 from dhcp, so the network was fine, but the document was wrong.</li>
 <li><strong>head office is one flat network.</strong> it would get the same vlan treatment as the branch.</li>
 </ol>
 <h2>what this shows an employer</h2>

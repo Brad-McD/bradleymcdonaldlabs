@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>locking down the store&#x27;s windows laptops · Bradley McDonald</title>
+  <meta name="description" content="the staff laptops for my two-site network project: separate accounts and groups, locked-down folders, password and lockout policy, group policy restrictions, audit logging and mfa, then 21 tests to prove it all worked.">
+  <link rel="canonical" href="https://bradleymcdonaldlabs.com/projects/windows-laptop-hardening/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=3">
+  <link rel="stylesheet" href="/project.css?v=1">
+</head>
+<body>
+  <nav class="proj-nav mono" aria-label="Site">
+    <a href="/">Bradley McDonald</a>
+    <a href="/#projects">← all projects</a>
+  </nav>
+  <main class="proj">
+    <p class="proj-tags mono">[windows] [group policy] [hardening] · 2025 · <span class="badge done">complete</span></p>
+    <h1 class="proj-title">locking down the store&#x27;s windows laptops</h1>
+    <p class="lead">the staff laptops for my two-site network project: separate accounts and groups, locked-down folders, password and lockout policy, group policy restrictions, audit logging and mfa, then 21 tests to prove it all worked.</p>
+    <div class="toolkit proj-meta"><div class="tk-row"><span class="tk-label mono">skills</span><span>local users and groups · ntfs permissions · password and lockout policy · local group policy · event viewer auditing · windows hello · mfa</span></div><div class="tk-row"><span class="tk-label mono">tools</span><span>windows · group policy editor (gpedit.msc) · computer management · event viewer · microsoft authenticator</span></div><div class="tk-row"><span class="tk-label mono">good evidence for</span><span>it support · help desk</span></div></div>
+    <article class="prose writeup">
+<h2>the problem</h2>
+<p>this is the other half of my <a href="/projects/secure-two-site-network/">secure two-site network</a> project. the network kept guests away from staff, but the brief also asked for secure access controls on the devices themselves: a new store with a manager, an it technician and sales staff all sharing laptops, where sales staff shouldn't see financial or sensitive files and nobody should be able to switch off the protections.</p>
+<h2>what i built</h2>
+<p>i worked on a real windows machine rather than in packet tracer, because these are settings on the laptop, not the network.</p>
+<p><strong>accounts and groups.</strong> a standard account for each person for daily use, with admin rights kept to the it account. i set up director, manager and staff groups so permissions follow the role, not the person:</p>
+<table>
+<thead>
+<tr>
+<th>account</th>
+<th>access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>manager</td>
+<td>everything except the system drive</td>
+</tr>
+<tr>
+<td>staff-it</td>
+<td>full access (administrators group)</td>
+</tr>
+<tr>
+<td>staff-sales 1–3</td>
+<td>staff folders only, no financial or sensitive documents</td>
+</tr>
+</tbody>
+</table>
+<p><strong>a separate data drive.</strong> i shrank the c: drive to make a 5 gb e: drive for shared work, then used group policy to hide c: from everyone who doesn't need it. staff only ever see e:.</p>
+<p><strong>folder permissions.</strong> the sales data folder only lets administrators and managers in. staff are explicitly denied read, write and delete.</p>
+<p><strong>password and lockout policy.</strong></p>
+<figure class="shot"><a href="screenshot-01.png?v=1"><img src="screenshot-01.png?v=1" alt="the local security policy: 10-character minimum, 10 passwords remembered, lockout after 10 bad attempts." width="1616" height="654" loading="lazy"></a><figcaption>the local security policy: 10-character minimum, 10 passwords remembered, lockout after 10 bad attempts.</figcaption></figure>
+
+<ul>
+<li>minimum length 10, and the last 10 passwords remembered so nobody can cycle <code>Password1</code> to <code>Password2</code>.</li>
+<li>minimum password age of 1 day, so people can't change it 10 times in a row to get back to the old one.</li>
+<li>complexity rules off in favour of long passphrases, and no forced expiry. current guidance is to change a password when it's compromised, not on a timer, because forced changes just lead to weaker passwords and more calls to it.</li>
+<li>10 wrong attempts locks the account for 10 minutes. strict enough to stop brute forcing, loose enough that one typo doesn't lock someone out of their morning.</li>
+</ul>
+<p><strong>group policy restrictions.</strong> staff accounts can't open control panel or pc settings, the run box is removed from the start menu, and command prompt is disabled.</p>
+<p><strong>auditing.</strong> successful and failed logons are logged, and so is anyone opening the sensitive files, so an admin can check event viewer and see who tried what and when.</p>
+<figure class="shot"><a href="screenshot-03.png?v=1"><img src="screenshot-03.png?v=1" alt="logging logon attempts, and hiding the c: drive from staff." width="1616" height="906" loading="lazy"></a><figcaption>logging logon attempts, and hiding the c: drive from staff.</figcaption></figure>
+
+<p><strong>sign-in.</strong> windows hello for business is switched on, with the organisation forcing a pin change. for online microsoft accounts i set up two-step verification and the microsoft authenticator app with number matching. windows defender firewall stays on for every profile.</p>
+<h2>how i tested it</h2>
+<p>i wrote 21 tests, each tied to the risk it covers, with the expected result written down before running it. 17 were about the laptops and 4 about the network.</p>
+<figure class="shot"><a href="screenshot-02.png?v=1"><img src="screenshot-02.png?v=1" alt="six of the tests: every one of these is windows saying no, which is the point." width="1616" height="1237" loading="lazy"></a><figcaption>six of the tests: every one of these is windows saying no, which is the point.</figcaption></figure>
+
+<ul>
+<li>a password that's too short, or one i'd used before: rejected.</li>
+<li>ten wrong passwords: account locked, then unlocked by an admin from computer management (or after 10 minutes).</li>
+<li>a staff account opening, browsing or deleting sales data: denied.</li>
+<li>run, command prompt and control panel on a staff account: blocked.</li>
+<li>c: drive on a staff account: not visible.</li>
+<li>event viewer: shows the logons and the file access attempts.</li>
+<li>a manager opening sales data: allowed.</li>
+</ul>
+<h2>what went wrong (and how i fixed it)</h2>
+<ul>
+<li><strong>one test has the wrong screenshot.</strong> test 7 (a manager should be able to open sales data) has the same "restrictions" box as test 8 pasted in, so it doesn't actually prove the manager got in. the setting was right, but the evidence wasn't. i check the screenshot matches the test now.</li>
+<li><strong>passwords in the document.</strong> my account table listed each person's starting password in the write-up itself, and "user must change password at next logon" wasn't ticked. in a real handover those go through a password manager and get changed on first sign-in. they're left out of this page.</li>
+<li><strong>local settings don't scale.</strong> everything here was set on one machine with local policies. five laptops means doing it five times and hoping they stay the same.</li>
+</ul>
+<h2>what i'd do next</h2>
+<ul>
+<li>move the policies to active directory group policy (or intune), so one change applies to every laptop.</li>
+<li>turn on bitlocker so a stolen laptop doesn't mean stolen data.</li>
+<li>use laps so each laptop's local admin password is unique and rotated.</li>
+<li>send the security logs to a siem (i run wazuh at home) instead of checking event viewer by hand.</li>
+</ul>
+<h2>what this shows an employer</h2>
+<ul>
+<li>i can set up and lock down windows machines the way a small business needs: accounts, groups, permissions and policy.</li>
+<li>i understand why each setting is there, and where the balance is between security and people getting their work done.</li>
+<li>i test what i configure, write down the expected result first, and keep the evidence.</li>
+<li>this is day-to-day help desk work: password resets, locked-out accounts and "why can't i open this folder?"</li>
+</ul>
+    </article>
+    
+    <p class="proj-back mono"><a href="/#projects">← back to all projects</a> · <a href="/#contact">say hello</a></p>
+  </main>
+  <footer class="footer mono">
+    <span>© 2026 Bradley McDonald</span>
+    <span>no trackers · <a href="#">back to top ↑</a></span>
+  </footer>
+</body>
+</html>
