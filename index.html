@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=3">
-  <script src="script.js?v=4" defer></script>
+  <script src="script.js?v=5" defer></script>
 </head>
 <body id="top">
 
@@ -104,12 +104,13 @@
     <section id="projects" class="section reveal">
       <h2 class="sec-h"><span class="num mono">03</span> <span data-scramble>more projects</span></h2>
       <p class="prose lead">
-        coursework from my level 3 qualifications in 2025: networks i built and fixed, a pentest i planned,
+        coursework from my level 3 qualifications in 2025: networks i built and fixed, laptops i locked down, a pentest i planned,
         and guides written for people who aren't in it. each one has a full write-up, including what i got wrong.
       </p>
       <div class="projects">
 <!-- projects:start -->
         <a class="fact proj-card" href="/projects/secure-two-site-network/"><img class="proj-img" src="/projects/secure-two-site-network/card.png?v=1" alt="" width="1200" height="750" loading="lazy"><span class="fact-ico mono">[networking] [packet tracer] [cisco]</span><h3>secure two-site network in packet tracer</h3><p>a head office and a branch joined through a simulated isp, with separate staff and guest vlans, an acl that stops guest wi-fi reaching staff, dhcp, nat and a wan fault i had to trace to the hardware.</p><span class="proj-foot mono"><span class="badge done">complete</span><span class="more">read the write-up →</span></span></a>
+        <a class="fact proj-card" href="/projects/windows-laptop-hardening/"><img class="proj-img" src="/projects/windows-laptop-hardening/card.png?v=1" alt="" width="1200" height="750" loading="lazy"><span class="fact-ico mono">[windows] [group policy] [hardening]</span><h3>locking down the store&#x27;s windows laptops</h3><p>the staff laptops for my two-site network project: separate accounts and groups, locked-down folders, password and lockout policy, group policy restrictions, audit logging and mfa, then 21 tests to prove it all worked.</p><span class="proj-foot mono"><span class="badge done">complete</span><span class="more">read the write-up →</span></span></a>
         <a class="fact proj-card" href="/projects/intersect-it-sales-network/"><img class="proj-img" src="/projects/intersect-it-sales-network/card.png?v=1" alt="" width="1200" height="750" loading="lazy"><span class="fact-ico mono">[networking] [network design] [documentation]</span><h3>designing a network for a new sales team</h3><p>planned a new subnet for a 5-person sales team: addressing, floor plan, wi-fi coverage, kit list and security policy, for £823.84 against a £5,000 budget. then wrote a plain-english networking guide for the staff.</p><span class="proj-foot mono"><span class="badge done">complete</span><span class="more">read the write-up →</span></span></a>
         <a class="fact proj-card" href="/projects/techpoint-pentest-plan/"><img class="proj-img" src="/projects/techpoint-pentest-plan/card.png?v=1" alt="" width="1200" height="750" loading="lazy"><span class="fact-ico mono">[security] [pentest planning] [risk]</span><h3>planning a penetration test against a fictional company</h3><p>played a &quot;loud&quot; tester called console cowboy: planned a seven-day test of a fictional company, worked through a simulated attack, and turned the findings into a scored risk matrix, risk register and fixes.</p><span class="proj-foot mono"><span class="badge done">complete</span><span class="more">read the write-up →</span></span></a>
         <a class="fact proj-card" href="/projects/network-threats-report/"><img class="proj-img" src="/projects/network-threats-report/card.png?v=1" alt="" width="1200" height="750" loading="lazy"><span class="fact-ico mono">[security] [awareness] [documentation]</span><h3>network threats explained for office staff</h3><p>a staff report for a growing (fictional) company on the threats its network faces, from ddos and phishing to rogue access points, and the controls that stop them, written for people who aren&#x27;t in it.</p><span class="proj-foot mono"><span class="badge done">complete</span><span class="more">read the write-up →</span></span></a>
@@ -179,10 +180,10 @@
     <section id="toolkit" class="section reveal">
       <h2 class="sec-h"><span class="num mono">06</span> <span data-scramble>toolkit</span></h2>
       <div class="toolkit">
-        <div class="tk-row"><span class="tk-label mono">support &amp; systems</span><span>windows 11 · linux (ubuntu) · wsl2 · docker · troubleshooting · documentation · technical writing</span></div>
+        <div class="tk-row"><span class="tk-label mono">support &amp; systems</span><span>windows 11 · group policy · ntfs permissions · user accounts · linux (ubuntu) · wsl2 · docker · troubleshooting · documentation · technical writing</span></div>
         <div class="tk-row"><span class="tk-label mono">networking</span><span>cisco ios · packet tracer · subnetting · vlans · inter-vlan routing · acls · dhcp · nat/pat · network design</span></div>
         <div class="tk-row"><span class="tk-label mono">security</span><span>wazuh · splunk · pfsense · kali linux · nmap · prompt-injection testing · tryhackme</span></div>
-        <div class="tk-row"><span class="tk-label mono">security practice</span><span>risk assessment · pentest methodology · osint · email security (spf/dkim/dmarc)</span></div>
+        <div class="tk-row"><span class="tk-label mono">security practice</span><span>windows hardening · event viewer auditing · mfa · risk assessment · pentest methodology · osint · email security (spf/dkim/dmarc)</span></div>
         <div class="tk-row"><span class="tk-label mono">scripting &amp; ai</span><span>python · bash · vllm · litellm · postgresql · cloudflare tunnel</span></div>
       </div>
 
