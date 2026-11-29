@@ -61,23 +61,27 @@
 <p>the branch router's wan port (fa0/0) sat at <strong>up/down</strong>: the port was on but nothing was talking back. every other link was green, so the problem was between the router and the modem.</p>
 <p>i worked through it in order: cabling, then the interface config (<code>ip address dhcp</code>, <code>no shutdown</code>), then the modem settings. all fine. the actual cause was the modem's interface module. it had a gigabit module (<code>PT-Modem-NM-1CGE</code>) facing a fast ethernet router port. i swapped it for the fast ethernet module (<code>PT-Modem-NM-1CE</code>), the link came straight up/up and the router got its dhcp address from the isp.</p>
 <p>the lesson: if the config looks right and the link still won't come up, stop re-typing commands and check the physical layer.</p>
-<h2>what i'd do next</h2>
-<p>going back through the saved configs for this write-up, i found a few things i'd fix. i'm leaving them here on purpose, because spotting them is part of the learning.</p>
+<h2>looking back: what i'd improve now</h2>
+<p>the build did everything the brief asked for. coming back to it later with what i know now, i reviewed the saved configs line by line, the same way i'd review someone else's network before signing it off. most of what i found are upgrades rather than faults, and a few are genuine mistakes, which i've marked as such.</p>
+<p><strong>upgrades i'd make now</strong></p>
 <ol>
-<li><strong>switch-side evidence.</strong> the screenshots above prove the results from the laptops. next time i'd also capture <code>show ip dhcp binding</code>, the acl hit counts and <code>show ip nat translations</code> from the devices, which prove <em>why</em> it works.</li>
-<li><strong>nat is set the wrong way round.</strong> <code>R-EDGE</code> has <code>ip nat inside</code> on both ports. the wan port (fa0/0) should be <code>ip nat outside</code>, otherwise nothing actually gets translated.</li>
-<li><strong>no device hardening.</strong> no <code>enable secret</code>, no ssh, no login banners, no <code>service password-encryption</code>, and a few devices still have default hostnames. my original write-up says the router had ssh for remote management, but the saved config doesn't, so that claim didn't make it into the build.</li>
-<li><strong>no firewall.</strong> i budgeted for a firewall appliance and the brief mentioned an asa, but i didn't model one in packet tracer.</li>
-<li><strong>tidy-up.</strong> dhcp pools are set up on both the router and the 3560 (only the 3560 should do it), port fa0/7 is in the guest vlan but not shut down, and there's a leftover vlan 30 in the acl and nat list.</li>
-<li><strong>isp routing.</strong> the isp router has static routes to private 192.168.x ranges, some pointing at network addresses instead of next hops. with nat at each site, the isp shouldn't need routes to private ranges at all. i think those routes are also why the nat mistake never showed up: traffic got through by plain routing, so it looked like nat was working.</li>
-<li><strong>my ip table had mistakes.</strong> the table in my original write-up gave the printer and the staff access point 192.168.10.1, which is the staff gateway. in the build the printer actually got 192.168.10.21 from dhcp, so the network was fine, but the document was wrong.</li>
-<li><strong>head office is one flat network.</strong> it would get the same vlan treatment as the branch.</li>
+<li><strong>stronger evidence.</strong> the screenshots above prove the results from the laptops. i'd also capture <code>show ip dhcp binding</code>, the acl hit counts and <code>show ip nat translations</code>, which prove <em>why</em> it works, not just that it does.</li>
+<li><strong>harden the network kit itself.</strong> i put the effort into separating staff from guests. the next layer is the devices: <code>enable secret</code>, ssh instead of telnet, login banners, <code>service password-encryption</code> and proper hostnames on every device.</li>
+<li><strong>model the firewall.</strong> i budgeted for a firewall appliance, and the brief mentioned an asa. i'd add one to the simulation so the design matches the kit list.</li>
+<li><strong>a more realistic isp.</strong> the simulated isp router has static routes to the private 192.168.x ranges. a real isp would never route to private addresses, and with nat at each site it shouldn't need to. i'd strip those out.</li>
+<li><strong>segment head office too.</strong> head office is one flat network. it would get the same staff/guest vlan treatment as the branch.</li>
+</ol>
+<p><strong>mistakes i'd fix</strong></p>
+<ol start="6">
+<li><strong>nat set the wrong way round.</strong> <code>R-EDGE</code> has <code>ip nat inside</code> on both ports. the wan port (fa0/0) should be <code>ip nat outside</code>. the isp routes in point 4 hid this: traffic got through by plain routing, so it looked like nat was working. it's a good example of why "it works" isn't the same as "it's configured right".</li>
+<li><strong>loose ends.</strong> dhcp pools are set up on both the router and the 3560 (only the 3560 should hand out addresses), port fa0/7 is in the guest vlan but not shut down, and there's a leftover vlan 30 in the acl and nat list.</li>
+<li><strong>the document didn't match the build.</strong> my original write-up gave the printer and the staff access point 192.168.10.1, which is the staff gateway (in the build the printer actually got 192.168.10.21, so the network was fine). it also says the router had ssh, which the saved config doesn't.</li>
 </ol>
 <h2>what this shows an employer</h2>
 <ul>
 <li>i can build and segment a small network from scratch: vlans, dhcp, inter-vlan routing, nat and acls.</li>
 <li>i troubleshoot in a logical order and find the real cause, not just a workaround.</li>
-<li>i review my own work honestly and can explain what i'd change and why.</li>
+<li>i go back over finished work with fresh eyes, and can tell the difference between an upgrade and a genuine mistake, and explain both.</li>
 </ul>
     </article>
     <aside class="downloads"><h2 class="mini-h mono">files</h2><p><strong>packet tracer file:</strong> <code>secure-two-site-network.pkt</code>, saved in packet tracer 8.2.2 (open it in 8.2.2 or newer). to try it: from a guest laptop, ping a staff laptop (should fail), then ping the isp web server (should work).</p><p class="dl-row"><a class="dl mono" href="secure-two-site-network.pkt" download>download .pkt ↓ <small>150 kb</small></a></p></aside>
