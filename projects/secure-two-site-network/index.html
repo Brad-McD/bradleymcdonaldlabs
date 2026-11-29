@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=3">
+  <link rel="stylesheet" href="/styles.css?v=4">
   <link rel="stylesheet" href="/project.css?v=1">
 </head>
 <body>
@@ -26,7 +26,7 @@
 <h2>the problem</h2>
 <p>the brief was a small company with a head office and a new branch. the branch needed staff wi-fi and guest wi-fi, a shared printer, and internet access, and guests must not be able to see anything on the staff side. both sites connect through an isp, which is simulated inside packet tracer too.</p>
 <h2>what i built</h2>
-<figure class="shot"><a href="topology.png?v=1"><img src="topology.png?v=1" alt="the whole network, redrawn from the configs saved in the .pkt file." width="1600" height="1000" loading="lazy"></a><figcaption>the whole network, redrawn from the configs saved in the .pkt file.</figcaption></figure>
+<figure class="shot"><a href="topology.png?v=2"><img src="topology.png?v=2" alt="the whole network, redrawn from the configs saved in the .pkt file." width="1600" height="1000" loading="lazy"></a><figcaption>the whole network, redrawn from the configs saved in the .pkt file.</figcaption></figure>
 
 <p><strong>head office.</strong> a wireless router, a core switch and three department switches (it, sales, finance, three pcs each, all on dhcp) and a server at 192.168.1.10.</p>
 <p><strong>branch office.</strong> this is where most of the work went.</p>
@@ -46,7 +46,7 @@
 <h2>how i tested it</h2>
 <p>the first test was the wan link (see the fault below): checking the interface status went from up/down to up/up and that the router picked up its address from the isp.</p>
 <p>then i tested it from the devices themselves and screenshotted every result in my implementation document:</p>
-<figure class="shot"><a href="screenshot-02.png?v=1"><img src="screenshot-02.png?v=1" alt="six of the checks: guest blocked from staff, everything else working as it should." width="1616" height="1710" loading="lazy"></a><figcaption>six of the checks: guest blocked from staff, everything else working as it should.</figcaption></figure>
+<figure class="shot"><a href="screenshot-02.png?v=2"><img src="screenshot-02.png?v=2" alt="six of the checks: guest blocked from staff, everything else working as it should." width="1616" height="1710" loading="lazy"></a><figcaption>six of the checks: guest blocked from staff, everything else working as it should.</figcaption></figure>
 
 <ul>
 <li><strong>guest to staff: blocked.</strong> a guest laptop pinging the manager's laptop gets "destination host unreachable" from the guest gateway. that's the acl doing its job.</li>
@@ -56,7 +56,7 @@
 </ul>
 <p>a test with no evidence is just a claim, so every one of these has a screenshot behind it.</p>
 <h2>what went wrong (and how i fixed it)</h2>
-<figure class="shot"><a href="screenshot-01.png?v=1"><img src="screenshot-01.png?v=1" alt="how i traced the wan fault, step by step." width="1600" height="400" loading="lazy"></a><figcaption>how i traced the wan fault, step by step.</figcaption></figure>
+<figure class="shot"><a href="screenshot-01.png?v=2"><img src="screenshot-01.png?v=2" alt="how i traced the wan fault, step by step." width="1600" height="400" loading="lazy"></a><figcaption>how i traced the wan fault, step by step.</figcaption></figure>
 
 <p>the branch router's wan port (fa0/0) sat at <strong>up/down</strong>: the port was on but nothing was talking back. every other link was green, so the problem was between the router and the modem.</p>
 <p>i worked through it in order: cabling, then the interface config (<code>ip address dhcp</code>, <code>no shutdown</code>), then the modem settings. all fine. the actual cause was the modem's interface module. it had a gigabit module (<code>PT-Modem-NM-1CGE</code>) facing a fast ethernet router port. i swapped it for the fast ethernet module (<code>PT-Modem-NM-1CE</code>), the link came straight up/up and the router got its dhcp address from the isp.</p>
