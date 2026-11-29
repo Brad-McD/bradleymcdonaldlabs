@@ -225,3 +225,4 @@ a.proj-card:hover .more { color: var(--red); }
   .reveal { opacity: 1; transform: none; transition: none; }
   .led, .rack span, .typing span { animation: none; }
 }
+.writeup-link { font-size: 13px; margin: 22px 0 0; }
