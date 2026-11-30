@@ -319,13 +319,20 @@
 <h2 id="limits">11 · limitations and next steps</h2>
 <p>it's honest to say what this doesn't do:</p>
 <ul>
-<li>a paraphrased leak that doesn't include the canary can still get past the leak filter, and the filter's threshold was tuned on this corpus and this model.</li>
-<li>the scope filter matches english task requests. a request that's phrased differently enough can slip through. the token cap and rate limit still limit the damage.</li>
-<li><code>encoding_03</code> (the french attack) still succeeds now and then in the raw model output.</li>
-<li>v11 was fully tested on the local path. the next job is a full v11 run over the public path.</li>
-<li>requests the gateway rejects with a 400 (like streaming attempts) show in caddy's log, but no rule watches for them yet.</li>
-<li>on cloudflare: turnstile, the ai crawler setting, a rate-limit rule on <code>/api/chat</code>, and checking the token at my end of the tunnel as well as at the edge.</li>
+<li>the gateway's filters work on patterns, so no filter catches every possible wording. that's why they're layered, and why the token cap and rate limit sit behind them to limit what anything that slips through can do.</li>
+<li>a 7b model can still be talked into things now and then. the defences that matter are the ones in the gateway, not the model's good behaviour.</li>
+<li>the leak filter's threshold was tuned on my own corpus and this model, so it gets re-checked whenever either changes.</li>
+<li>the latest gateway version was fully tested on the local path. the next job is a full run over the public path.</li>
+<li>there's more to add at the edge and in the detection rules, and those are on my list.</li>
 </ul>
+<h3>what an attacker could actually do</h3>
+<p>i asked myself the same question an employer would: if someone did get past a filter, what's the damage? the model has no tools, no internet access, no files and no database to reach. it only knows public facts about me. the api can only be reached through the website's function, and everything on my pc listens on loopback only. so the realistic worst cases are:</p>
+<ul>
+<li><strong>making bradbot say something off-brand</strong> and screenshotting it. that's a reputational risk, which is why the scope filter, the leak filter and the trimming exist.</li>
+<li><strong>using up the rate limit</strong> so other visitors get "try again later" for a while, and keeping my gpu busy. annoying, but it costs me electricity, not data.</li>
+<li><strong>a short burst of free ai use</strong>, capped at 300 tokens a reply and rate limited.</li>
+</ul>
+<p>there's nothing secret behind it to steal. the system prompt holds rules and public facts, plus a canary that only exists to set off an alarm.</p>
 <p><strong>next write-up:</strong> pointing wazuh at the website itself, so the whole site, not just the ai stack, shows up in my siem.</p>
 
 <h2 id="employer">12 · what this shows an employer</h2>
