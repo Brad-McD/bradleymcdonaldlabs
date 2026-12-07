@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>active directory home lab · Bradley McDonald</title>
+  <meta name="description" content="a four-machine active directory lab in vmware: a windows server 2025 domain controller, a domain-joined windows 11 pc, splunk collecting windows and sysmon logs, and kali for simulated attacks. built from a published tutorial, adapted from virtualbox to vmware, with the twelve problems i hit and how i fixed them.">
+  <link rel="canonical" href="https://bradleymcdonaldlabs.com/projects/active-directory-lab/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="stylesheet" href="/project.css?v=2">
+</head>
+<body>
+  <nav class="proj-nav mono" aria-label="Site">
+    <a href="/">Bradley McDonald</a>
+    <a href="/#projects">← all projects</a>
+  </nav>
+  <main class="proj">
+    <p class="proj-tags mono">[active directory] [windows server] [splunk] [vmware] · dec 2026 · <span class="badge done">done</span></p>
+    <h1 class="proj-title">active directory home lab</h1>
+    <p class="lead">a small company network on one pc: a windows server domain controller, a windows 11 pc joined to the domain, a splunk server collecting logs from both, and a kali machine to attack them with. i built it to learn active directory properly and to see what an attack looks like from the defender's side.</p>
+    <div class="toolkit proj-meta"><div class="tk-row"><span class="tk-label mono">skills</span><span>active directory domain services · dns · joining a pc to a domain · user accounts and ous · virtual networking · linux server admin · log forwarding · siem searches · troubleshooting</span></div><div class="tk-row"><span class="tk-label mono">tools</span><span>vmware workstation pro · windows server 2025 · windows 11 enterprise · ubuntu server · splunk enterprise and universal forwarder · sysmon (sysmon-modular config) · kali linux · atomic red team · powershell · ssh/scp</span></div><div class="tk-row"><span class="tk-label mono">good evidence for</span><span>it support · help desk · soc l1</span></div></div>
+
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><b>4</b><span>virtual machines on one isolated nat network</span></div>
+      <div class="stat" role="listitem"><b>2</b><span>windows machines sending logs to splunk</span></div>
+      <div class="stat" role="listitem"><b>12</b><span>problems hit and fixed along the way</span></div>
+      <div class="stat" role="listitem"><b>3</b><span>simulated attacks, each mapped to mitre att&amp;ck</span></div>
+      <div class="stat good" role="listitem"><b>42</b><span>failed logons splunk caught before the brute force got in</span></div>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+      <h2 class="mini-h mono">on this page</h2>
+      <ol class="mono">
+        <li><a href="#what">what i built</a></li>
+        <li><a href="#why">why</a></li>
+        <li><a href="#design">lab design</a></li>
+        <li><a href="#build">the build</a></li>
+        <li><a href="#ad">active directory</a></li>
+        <li><a href="#splunk">attacks and detection in splunk</a></li>
+        <li><a href="#problems">problems and fixes</a></li>
+        <li><a href="#next">what i learned and what's next</a></li>
+        <li><a href="#employer">what this shows an employer</a></li>
+      </ol>
+    </nav>
+
+    <article class="prose writeup">
+
+<h2 id="what">01 · what i built</h2>
+<p>four virtual machines in vmware workstation, all on one private network inside my pc:</p>
+<ul>
+<li><strong>ADDC01</strong>, a windows server 2025 domain controller that also runs dns for the domain.</li>
+<li><strong>Target-PC</strong>, a windows 11 enterprise workstation joined to that domain, like a normal staff pc.</li>
+<li><strong>Splunk</strong>, an ubuntu server running splunk enterprise as the siem.</li>
+<li><strong>Kali</strong>, the attacker.</li>
+</ul>
+<p>both windows machines run sysmon and the splunk universal forwarder, so their windows event logs and sysmon logs land in splunk. i then attacked the workstation from kali and with atomic red team, and went looking for the evidence in splunk.</p>
+<p>i followed mydfir's five-part "active directory project" on youtube. it's built in virtualbox, and i used vmware, so every networking and file-sharing step had to be translated rather than copied. that's where most of what i learned came from.</p>
+<figure class="shot diagram"><a href="lab-layout.svg"><img src="lab-layout.svg" alt="lab layout: my pc runs vmware workstation with one nat network, 192.168.10.0/24, gateway .2. ADDC01 (windows server 2025, domain controller and dns, .7) and Target-PC (windows 11, domain-joined, .100) both run sysmon and the universal forwarder and send logs to Splunk (ubuntu, .10, port 9997). Kali (.250) runs simulated attacks against Target-PC." width="720" height="640" loading="lazy"></a><figcaption>everything lives on one vmware nat network inside my pc. the red arrows are logs, the dashed arrow is the simulated attack.</figcaption></figure>
+
+<h2 id="why">02 · why</h2>
+<p>almost every it support and help desk job advert asks for active directory, and almost every soc job asks for siem experience. i wanted both, hands on, instead of just reading about them.</p>
+<ul>
+<li><strong>active directory:</strong> build a domain from nothing, join a pc to it and manage its users, the day-to-day of a help desk.</li>
+<li><strong>the defender's side:</strong> see what real attacks leave behind in the logs, and learn to find it in a siem.</li>
+<li><strong>troubleshooting:</strong> a tutorial in a different hypervisor guaranteed things would break. they did.</li>
+</ul>
+
+<h2 id="design">03 · lab design</h2>
+<table>
+<thead><tr><th>vm</th><th>os</th><th>role</th><th>ip</th><th>resources</th></tr></thead>
+<tbody>
+<tr><td>ADDC01</td><td>windows server 2025 standard (desktop experience)</td><td>domain controller + dns, sysmon + forwarder</td><td>192.168.10.7</td><td>2 vcpu, 2–4 gb, 60 gb</td></tr>
+<tr><td>Target-PC</td><td>windows 11 enterprise</td><td>domain-joined workstation, sysmon + forwarder</td><td>192.168.10.100</td><td>2 vcpu, 4 gb, 64 gb, virtual tpm</td></tr>
+<tr><td>Splunk</td><td>ubuntu server</td><td>splunk enterprise (siem)</td><td>192.168.10.10</td><td>2 vcpu, 4–8 gb, 100 gb</td></tr>
+<tr><td>Kali</td><td>kali linux</td><td>attacker</td><td>192.168.10.250</td><td>my existing vm</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>network:</strong> vmware's nat network (vmnet8), re-addressed to 192.168.10.0/24. the gateway is 192.168.10.2, and i moved the dhcp range to .150–.199 so it can never hand out one of my static addresses.</li>
+<li><strong>splunk:</strong> web interface on port 8000, receiving forwarded logs on port 9997, into an index called <code>endpoint</code>.</li>
+<li><strong>logs collected:</strong> windows application, security and system logs, plus sysmon, using olaf hartong's sysmon-modular config.</li>
+<li><strong>snapshots:</strong> i took one at each working stage (base installs, logging working, before the attack tests) so i could roll back instead of rebuilding.</li>
+</ul>
+
+<h2 id="build">04 · the build</h2>
+<ol>
+<li><strong>downloads:</strong> vmware workstation pro (free), the windows server 2025 and windows 11 enterprise evaluation isos, ubuntu server, splunk enterprise, the universal forwarder and sysmon.</li>
+<li><strong>network:</strong> re-addressed vmnet8 to 192.168.10.0/24 in vmware's virtual network editor.</li>
+<li><strong>splunk server:</strong> ubuntu server with a static ip and ssh, the disk extended to use all 100 gb, updates applied. copied the splunk installer over with <code>scp</code>, installed it, created the <code>endpoint</code> index and turned on receiving on 9997.</li>
+<li><strong>windows machines:</strong> built ADDC01 and Target-PC from the isos by hand (not vmware's easy install), renamed them and gave them static ips.</li>
+<li><strong>logging:</strong> installed sysmon, the universal forwarder and an <code>inputs.conf</code> on both, then proved both hosts were reporting with <code>index=endpoint | stats count by host</code>.</li>
+<li><strong>active directory:</strong> promoted ADDC01 to a domain controller, pointed Target-PC's dns at it, joined Target-PC to the domain and created users.</li>
+<li><strong>attacks:</strong> ran simulated attacks from kali and atomic red team against Target-PC, then searched for them in splunk.</li>
+</ol>
+
+<h2 id="ad">05 · active directory</h2>
+<p>i promoted ADDC01 to a domain controller for a brand new domain, <code>ADlab.local</code> (<code>ADLAB</code> for short), with dns running on the same server. then i pointed Target-PC's dns at ADDC01, joined it to the domain, and created domain users, including <code>tsmith</code>, the account i attack in the next section.</p>
+<p>the one rule that matters most here: a domain-joined pc has to use the domain controller for dns. Target-PC can only find the domain because its dns points at ADDC01 (192.168.10.7), not at the internet. a lot of "can't join the domain" and "can't log in" problems come back to dns.</p>
+<p>you can see the domain working in the logs too. when tsmith logs on to Target-PC, the workstation reports the logon as <code>ADLAB\tsmith</code>, and the password check itself shows up on the domain controller (event 4776), not on the pc.</p>
+
+<h2 id="splunk">06 · attacks and detection in splunk</h2>
+<p>first, proof that the logging works. every windows event and sysmon event from both machines lands in the <code>endpoint</code> index, and sysmon-modular tags many events with the matching mitre att&amp;ck technique, which makes searching much easier.</p>
+<figure class="shot narrow"><a href="sysmon-event-fields.png"><img src="sysmon-event-fields.png" alt="a sysmon event from Target-PC in splunk, opened up to show its fields: host Target-PC, source sysmon operational, technique_id T1574.010, technique_name services, index endpoint." width="649" height="545" loading="lazy"></a><figcaption>a sysmon event from Target-PC in splunk. the config labels it with an att&amp;ck technique id before i've even searched for anything.</figcaption></figure>
+<p>then three simulated attacks, all inside the isolated lab, against machines i built for it.</p>
+
+<h3>attack 1: password guessing over remote desktop (att&amp;ck t1110.001)</h3>
+<p>from kali, i made a short wordlist from the first 20 entries of rockyou.txt, a well-known leaked password list, and added tsmith's lab password after them, so the attack would be quick and end in a success. then i pointed crowbar at remote desktop on Target-PC.</p>
+<figure class="shot"><a href="kali-crowbar-rdp.png"><img src="kali-crowbar-rdp.png" alt="crowbar on kali running an rdp attack against 192.168.10.100 for user tsmith with passwords.txt, ending in rdp-success. the password is redacted." width="1116" height="136" loading="lazy"></a><figcaption>crowbar found tsmith's password in about a second. i've blacked out the password, even though it's only a lab account.</figcaption></figure>
+<p>then i switched sides. searching splunk for <code>index=endpoint tsmith</code> brought back 54 events, and breaking them down by event code tells the whole story:</p>
+<figure class="shot narrow"><a href="splunk-eventcodes.png"><img src="splunk-eventcodes.png" alt="splunk field summary for EventCode across the tsmith events: 4625 42 times, 4738 3, 4624 2, 4634 2, 4776 2, 4720 1, 4722 1, 4724 1." width="882" height="539" loading="lazy"></a><figcaption>42 failed logons (4625), then successful ones (4624). the 4720, 4722 and 4724 events are me creating and setting up the account earlier.</figcaption></figure>
+<figure class="shot narrow"><a href="splunk-4624-from-kali.png"><img src="splunk-4624-from-kali.png" alt="the full 4624 event: an account was successfully logged on to Target-PC.ADlab.local, logon type 3, account tsmith, domain ADLAB, workstation name kali, source network address 192.168.10.250." width="747" height="943" loading="lazy"></a><figcaption>the successful logon. it names the account, the domain, the logon type (3, a network logon) and gives away where it came from: workstation kali, 192.168.10.250.</figcaption></figure>
+<p>this is the pattern an analyst looks for: a burst of failed logons for one account, from one source, followed by a success from that same source. in a real company that's a compromised account, and the help desk's job would be to disable it and reset the password straight away. a lockout policy would have stopped this after a few guesses, which is why it's the first group policy on my next-steps list.</p>
+
+<h3>attack 2: creating a local account (att&amp;ck t1136.001)</h3>
+<p>attackers often create their own account so they can get back in later. i used atomic red team to run the t1136.001 tests on Target-PC. one was rejected because its password didn't meet the password policy. the others created new local accounts, including one added to the administrators group and then deleted.</p>
+<figure class="shot"><a href="atomic-t1136-output.png"><img src="atomic-t1136-output.png" alt="powershell output from invoke-atomictest t1136.001: test 4 fails the password policy, test 5 creates T1136.001_PowerShell, test 8 creates a windows admin user, test 9 creates NewLocalUser, adds it to administrators and deletes it." width="1204" height="897" loading="lazy"></a><figcaption>atomic red team running the t1136.001 tests. the first was blocked by password policy, the rest worked.</figcaption></figure>
+<figure class="shot"><a href="splunk-newlocaluser.png"><img src="splunk-newlocaluser.png" alt="splunk search index=endpoint NewLocalUser returning 14 events from Target-PC: windows security events for the account and sysmon events showing lsass.exe changing the SAM registry key for NewLocalUser." width="1400" height="714" loading="lazy"></a><figcaption>searching for the new account in splunk: 14 events, from both the windows security log and sysmon.</figcaption></figure>
+<p>splunk picked it up from two angles: the windows security log recorded the account changes, and sysmon recorded lsass.exe writing the new account into the sam registry. so with this setup, i wasn't blind to an attacker quietly adding an account.</p>
+
+<h3>attack 3: malicious powershell (att&amp;ck t1059.001)</h3>
+<p>the last set of tests imitate attackers using powershell to download and run tools. this time the attacks didn't get far: most tests failed with "access is denied", and microsoft defender popped up with "threats found".</p>
+<figure class="shot"><a href="atomic-t1059-defender.png"><img src="atomic-t1059-defender.png" alt="powershell running atomic t1059.001 tests, with most failing on access is denied, and a windows security notification saying microsoft defender antivirus found threats." width="1400" height="767" loading="lazy"></a><figcaption>microsoft defender stopping the t1059.001 tests. the defender exclusion i added only covered the atomic red team folder, so everything else was still protected.</figcaption></figure>
+<p>that's a good result to see from the defender's side. it's also a reminder that the earlier exclusion should stay as narrow as possible, and be removed once testing is done.</p>
+
+<h2 id="problems">07 · problems and fixes</h2>
+<p>this is the part i learned most from. none of these were in the video.</p>
+<table>
+<thead><tr><th>problem</th><th>cause</th><th>fix</th></tr></thead>
+<tbody>
+<tr><td>the tutorial is in virtualbox, i used vmware</td><td>different hypervisor, different networking and file sharing</td><td>translated each step: vmnet8 instead of a virtualbox nat network, vmware's own address layout, scp instead of shared folders</td></tr>
+<tr><td>ubuntu's installer couldn't reach its mirror ("temporary failure resolving")</td><td>i'd typed 8.8.8.8 in the gateway box, and vmware's nat gateway is .2, not .1 like virtualbox</td><td>gateway 192.168.10.2, dns 8.8.8.8, checked against the virtual network editor</td></tr>
+<tr><td>ubuntu's root volume was only ~48 gb of a 100 gb disk</td><td>ubuntu's guided lvm install only allocates about half the disk</td><td><code>lvextend -r -l +100%FREE</code> on the root volume, checked with <code>df -h</code></td></tr>
+<tr><td>Target-PC showed up in splunk under its old random name</td><td>i installed the forwarder before the rename had taken effect, and the forwarder records the hostname at install time</td><td>corrected the host name in the forwarder's <code>server.conf</code> and <code>inputs.conf</code> and restarted the forwarder service</td></tr>
+<tr><td>atomic red team installed with no tests, and reinstalling failed</td><td>powershell's execution policy was blocking a module it needs, and microsoft defender was deleting the test files</td><td>allowed scripts for that one powershell window only, added a defender exclusion for the atomic red team folder on the lab vm only, reinstalled</td></tr>
+<tr><td>windows 11 refused to install</td><td>windows 11 needs a tpm</td><td>added vmware's virtual tpm to the vm</td></tr>
+<tr><td>vmware's easy install wanted to choose the server edition and create its own account</td><td>easy install defaults</td><td>chose "install the os later" and picked desktop experience by hand, so i controlled how the domain controller was built</td></tr>
+<tr><td>the forwarder's command line wouldn't accept my login</td><td>the forwarder has its own admin account, separate from the splunk server's</td><td>edited the config files directly instead</td></tr>
+</tbody>
+</table>
+<figure class="shot"><a href="splunk-hosts-before-fix.png"><img src="splunk-hosts-before-fix.png" alt="splunk search index=endpoint | stats count by host showing three hosts: ADDC01, DESKTOP-CGUA728 and Target-PC." width="1400" height="231" loading="lazy"></a><figcaption>before the fix: the same pc showing up under two names, its old random one (DESKTOP-CGUA728) and Target-PC.</figcaption></figure>
+<p>the lessons i'll keep: rename and reboot a machine before installing agents on it. know the difference between a gateway and a dns server. check the disk after every linux install. and when security software blocks a tool, scope the exception as narrowly as possible instead of switching protection off.</p>
+
+<h2 id="next">08 · what i learned and what's next</h2>
+<ul>
+<li>how a domain hangs together: the domain controller, dns, and a pc that trusts them.</li>
+<li>how logs get from a windows machine into a siem, and how to check each step when they don't.</li>
+<li>that a tutorial is a map, not a script. understanding why each step exists is what got me through the vmware differences.</li>
+</ul>
+<p><strong>next in this lab</strong> (the help desk side):</p>
+<ul>
+<li>organise users and computers into ous by department, with groups controlling access.</li>
+<li>everyday help desk tickets: password resets, account unlocks, new starters and leavers.</li>
+<li>group policy: password and lockout policy, desktop restrictions and audit policy, proven with <code>gpresult</code>.</li>
+<li>more dns: a reverse lookup zone, forwarders, and breaking and fixing a client's dns on purpose.</li>
+<li>kerberos versus ntlm logons, seen with <code>klist</code> and in the logs.</li>
+</ul>
+<p>after that: a microsoft 365 developer tenant, connected to this lab.</p>
+
+<h2 id="employer">09 · what this shows an employer</h2>
+<ul>
+<li>i can build a windows domain from scratch: a domain controller with dns, and a pc joined to it.</li>
+<li>i'm comfortable across windows server, windows 11 and linux in the same project.</li>
+<li>i troubleshoot methodically: when something broke, i found the cause (gateway, disk size, hostname, execution policy) instead of starting over.</li>
+<li>i understand the security side of what support staff do: what attacks look like in the logs, and why antivirus exceptions should be narrow.</li>
+<li>i'm honest about where i started: this followed a published tutorial, and the value is in what i adapted, broke and fixed along the way.</li>
+</ul>
+    </article>
+    <p class="proj-back mono"><a href="/#projects">← all projects</a> · <a href="/projects/securing-my-own-ai/">securing my own ai</a> · <a href="/#contact">say hello</a></p>
+  </main>
+  <footer class="footer mono">
+    <span>© 2026 Bradley McDonald</span>
+    <span>no trackers · <a href="#">back to top ↑</a></span>
+  </footer>
+</body>
+</html>
