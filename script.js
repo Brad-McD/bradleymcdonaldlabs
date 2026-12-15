@@ -68,6 +68,13 @@ function scramble(node) {
   const final = node.textContent;
   if (reducedMotion) return;
   node.setAttribute("aria-label", final);
+  // Lock the box while the glyphs change, so wider glyphs can't re-wrap the
+  // heading and push the rest of the page around.
+  const box = node.getBoundingClientRect();
+  node.style.height = box.height + "px";
+  node.style.width = box.width + "px";
+  node.style.overflow = "hidden";
+  const unlock = () => { node.style.height = ""; node.style.width = ""; node.style.overflow = ""; };
   let frame = 0;
   const totalFrames = Math.min(48, 18 + final.length * 2);
   const tick = () => {
@@ -77,7 +84,7 @@ function scramble(node) {
       return i / final.length < progress ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0];
     }).join("");
     if (frame++ < totalFrames) requestAnimationFrame(() => setTimeout(tick, 28));
-    else node.textContent = final;
+    else { node.textContent = final; unlock(); }
   };
   tick();
 }
@@ -92,7 +99,8 @@ const io = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0, rootMargin: "0px 0px -40px 0px" });
 document.querySelectorAll(".reveal").forEach((n) => io.observe(n));
-document.querySelectorAll(".hero [data-scramble]").forEach(scramble);
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() =>
+  document.querySelectorAll(".hero [data-scramble]").forEach(scramble));
 
 /* ---------- Chat ---------- */
 const log = $("#chat-log");

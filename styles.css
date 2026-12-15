@@ -203,8 +203,8 @@ a.proj-card:hover .more { color: var(--red); }
 .footer a { color: var(--ink-3); }
 
 /* ===== Reveal ===== */
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity .45s ease, transform .45s ease; }
-.reveal.visible { opacity: 1; transform: none; }
+/* Sections are always visible: no fade or slide on scroll, so nothing moves or hides while scrolling. */
+.reveal { opacity: 1; }
 
 /* ===== Responsive ===== */
 @media (max-width: 860px) {
