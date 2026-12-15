@@ -76,3 +76,14 @@
   .writeup th, .writeup td { padding: 6px 6px; min-width: 64px; }
   .writeup td:first-child, .writeup th:first-child { min-width: 0; white-space: nowrap; }
 }
+
+/* wide tables (ticket logs) and code blocks */
+.table-scroll { overflow-x: auto; margin: 0 0 1.2em; }
+.table-scroll table { margin: 0; }
+.writeup table.tickets { font-size: 14px; min-width: 640px; }
+.writeup table.tickets td:first-child { font-family: var(--mono); font-size: 12px; }
+.writeup pre {
+  font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--paper-2);
+  border: 1px solid var(--rule); padding: 12px 14px; overflow-x: auto; margin: 0 0 1.2em;
+}
+.writeup pre code { background: none; border: 0; padding: 0; font-size: inherit; }
