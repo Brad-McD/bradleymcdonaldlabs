@@ -247,7 +247,7 @@
 <tr><td>007</td><td>low</td><td><strong>access review</strong> · hr manager<br>"who has access to the hr drive?"</td><td>checked who's in the hr permission group in the gui and with powershell, and that a sales user can't see the share</td><td>only tsmith (hr) has access, as expected</td><td>closed</td></tr>
 <tr><td>008</td><td>medium</td><td><strong>delegation</strong> · aclarke<br>"give the help desk just enough rights"</td><td>delegated password resets and account unlocks on the users ou to GG-HelpDesk, and nothing else</td><td>signed in as aclarke: unlocking works, creating a user is access denied</td><td>closed</td></tr>
 <tr><td>009</td><td>high</td><td><strong>trust relationship</strong> · Target-PC<br>"my pc says the trust relationship has failed"</td><td><code>Test-ComputerSecureChannel</code> returned False. repaired it with <code>-Repair</code> and my admin account</td><td>returned True, and a domain user (aclarke) could sign in</td><td>closed</td></tr>
-<tr><td>010</td><td>low</td><td><strong>housekeeping</strong> · all users<br>"which accounts haven't been used in 30 days, and which are disabled?"</td><td>ran inactive and disabled account reports</td><td>3 unused accounts, all explained. Liam Brooks flagged for his manager to review</td><td>open, waiting on the manager</td></tr>
+<tr><td>010</td><td>low</td><td><strong>housekeeping</strong> · all users<br>"which accounts haven't been used in 30 days, and which are disabled?"</td><td>ran inactive and disabled account reports</td><td>3 unused accounts, all explained. Liam Brooks flagged for his manager to review</td><td>closed</td></tr>
 </tbody>
 </table>
 </div>
