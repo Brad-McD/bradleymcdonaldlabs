@@ -73,7 +73,7 @@ main { max-width: 900px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
 .section { padding: 72px 0 8px; border-top: 1px solid var(--rule); }
 .sec-h { font-weight: 400; font-size: clamp(32px, 4.4vw, 46px); letter-spacing: -.02em; line-height: 1.1; margin: 0 0 26px; display: flex; align-items: baseline; gap: 14px; }
 .num { font-size: 13px; color: var(--red); letter-spacing: .05em; transform: translateY(-.6em); }
-.mini-h { font-size: 12px; font-weight: 500; text-transform: lowercase; letter-spacing: .08em; color: var(--ink-2); margin: 40px 0 14px; }
+.mini-h { font-size: 12px; font-weight: 500; letter-spacing: .08em; color: var(--ink-2); margin: 40px 0 14px; }
 .prose p { margin: 0 0 1em; }
 .lead { color: var(--ink-2); margin: 0 0 28px; max-width: 680px; }
 
@@ -138,11 +138,11 @@ main { max-width: 900px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
 .msg { max-width: 88%; white-space: pre-wrap; word-wrap: break-word; line-height: 1.5; }
 .msg::before { display: block; font-family: var(--mono); font-size: 11px; margin-bottom: 2px; }
 .msg.user { align-self: flex-end; text-align: right; }
-.msg.user::before { content: "you"; color: var(--ink-3); }
-.msg.bot::before { content: "bradbot"; color: var(--red); }
+.msg.user::before { content: "You"; color: var(--ink-3); }
+.msg.bot::before { content: "BradBot"; color: var(--red); }
 .msg.error { color: var(--red); }
 .msg .tag { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--amber); }
-.typing::before { content: "bradbot is thinking" !important; color: var(--ink-3) !important; }
+.typing::before { content: "BradBot is thinking" !important; color: var(--ink-3) !important; }
 .typing span { display: inline-block; width: 5px; height: 5px; margin-right: 4px; border-radius: 50%; background: var(--ink-3); animation: flick 1s steps(1) infinite; }
 .typing span:nth-child(2) { animation-delay: .2s; } .typing span:nth-child(3) { animation-delay: .4s; }
 
@@ -226,3 +226,12 @@ a.proj-card:hover .more { color: var(--red); }
   .led, .rack span, .typing span { animation: none; }
 }
 .writeup-link { font-size: 13px; margin: 22px 0 0; }
+
+/* ===== Featured project ===== */
+.featured { display: grid; grid-template-columns: 1fr 1.15fr; gap: 36px; align-items: start; }
+.featured-img { display: block; border: 1px solid var(--rule); }
+.featured-img img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
+.featured .mono-list { margin-top: 0; }
+.featured .tags { margin: 10px 0 0; }
+.avail { margin: 4px 0 18px; font-size: 13px; color: var(--ink-2); }
+@media (max-width: 860px) { .featured { grid-template-columns: 1fr; } }

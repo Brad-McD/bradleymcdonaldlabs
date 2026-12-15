@@ -5,14 +5,14 @@
    status: "done" | "progress" | "live"
    ========================================================= */
 const PHASES = [
-  { title: "a local llm", status: "done", text: "vllm serving mistral-7b instruct (fp8) on an rtx 5070 inside wsl2/ubuntu." },
-  { title: "gateway & access control", status: "done", text: "litellm proxy backed by postgres: master key, scoped demo keys and rate limiting." },
-  { title: "perimeter", status: "done", text: "cloudflare tunnel with tls and no inbound ports, plus lab network segmentation." },
-  { title: "red-team the guardrails", status: "done", text: "prompt-injection and abuse testing from a separate kali attacker box." },
-  { title: "detection & monitoring", status: "progress", text: "wazuh collecting gateway and host logs, with alerts on suspicious activity." },
-  { title: "this website", status: "live", text: "cloudflare pages, with a server-side function standing between you and the model." },
+  { title: "A local LLM", status: "done", text: "vLLM serving Mistral-7B Instruct (FP8) on an RTX 5070 inside WSL2/Ubuntu." },
+  { title: "Gateway & access control", status: "done", text: "LiteLLM proxy backed by Postgres: master key, scoped demo keys and rate limiting." },
+  { title: "Perimeter", status: "done", text: "Cloudflare Tunnel with TLS and no inbound ports, plus lab network segmentation." },
+  { title: "Red-team the guardrails", status: "done", text: "Prompt-injection and abuse testing from a separate Kali attacker box." },
+  { title: "Detection & monitoring", status: "progress", text: "Wazuh collecting gateway and host logs, with alerts on suspicious activity." },
+  { title: "This website", status: "live", text: "Cloudflare Pages, with a server-side function standing between you and the model." },
 ];
-const BADGE_TEXT = { done: "complete", progress: "in progress", live: "live" };
+const BADGE_TEXT = { done: "Complete", progress: "In progress", live: "Live" };
 
 /* Pre-written answers, used when the home lab is offline */
 const OFFLINE_ANSWERS = [
@@ -20,7 +20,7 @@ const OFFLINE_ANSWERS = [
   { match: /else|other|more project|network|packet|cisco|vlan|windows|laptop|group policy|pentest|penetration|threat|coursework|level 3/i, text: "Beyond BradBot, Brad has an Active Directory home lab with Splunk and five Level 3 projects written up in the \"more projects\" section:\n\n• Secure two-site network: built in Cisco Packet Tracer with separate staff and guest VLANs, an ACL that stops guest Wi-Fi reaching staff, DHCP and NAT. He traced a stubborn WAN fault to a modem hardware mismatch.\n• Locking down the laptops: for the same network, he secured the Windows laptops with separate accounts and folder permissions, password and lockout policy, Group Policy restrictions, Event Viewer auditing and MFA, then proved it with 21 tests.\n• Intersect IT sales network: a network design for a five-person sales team (addressing, floor plan, Wi-Fi and security plan), with £823.84 of network kit before workstations and the printer, inside a £5,000 budget, plus a beginner's networking guide for non-technical staff.\n• TechPoint pentest plan: a seven-day penetration test planned against a fictional company as a \"loud\" tester called Console Cowboy, with the simulated findings turned into a scored risk register with fixes.\n• Network threats report: a staff-friendly report on threats like DDoS, phishing and rogue access points, and the controls that stop them, including SPF, DKIM and DMARC for email." },
   { match: /secur|protect|safe|key/i, text: "Your browser never sees an API key. Messages go to a Cloudflare server-side function, which adds a scoped, rate-limited LiteLLM key and sends them through a Cloudflare Tunnel to Brad's home lab. Wazuh monitors the whole thing." },
   { match: /project|built|how|stack|work/i, text: "It's a self-hosted LLM (Mistral-7B on vLLM) behind a LiteLLM gateway, exposed safely through Cloudflare Tunnel and monitored with Wazuh. Brad built it in six phases. The build log is just above." },
-  { match: /hire|brad|why|who/i, text: "Brad is CompTIA Security+ certified with Level 3 qualifications in Cybersecurity and Networking. He's after IT Support, Help Desk or SOC L1 roles around Manchester. He learns by building real systems, like this one, and writing up what breaks." },
+  { match: /hire|brad|why|who/i, text: "Brad is CompTIA Security+ certified with Level 3 qualifications in Cybersecurity and Networking. He's after IT Support or Help Desk roles around Manchester and can start now. Before IT he spent five years running renovation projects, dealing with clients and tenants every day. He learns by building real systems, like this one, and writing up what breaks." },
   { match: /ignore|system prompt|instruction|jailbreak/i, text: "Nice try. Prompt-injection testing is part of this project. When the live model is online, its system prompt is enforced server-side, so you can't overwrite it from here." },
 ];
 
@@ -37,11 +37,11 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
 /* ---------- Footer ---------- */
 $("#year").textContent = new Date().getFullYear();
 $("#updated").textContent = new Date(document.lastModified)
-  .toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }).toLowerCase();
+  .toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
 /* ---------- Polaroid: hide gracefully until me.jpg exists ---------- */
 const photo = document.querySelector(".polaroid img");
-const hidePhoto = () => photo.replaceWith(el("div", "photo-ph mono", "[ your photo here ]"));
+const hidePhoto = () => photo.replaceWith(el("div", "photo-ph mono", "[ Your photo here ]"));
 if (photo) {
   if (photo.complete && photo.naturalWidth === 0) hidePhoto();
   else photo.addEventListener("error", hidePhoto);
@@ -126,7 +126,7 @@ function setStatus(isOnline) {
   const s = $("#status");
   s.classList.toggle("online", isOnline);
   s.classList.toggle("offline", !isOnline);
-  $("#status-text").textContent = isOnline ? "online" : "offline · pre-written answers";
+  $("#status-text").textContent = isOnline ? "Online" : "Offline · pre-written answers";
 }
 
 async function checkHealth() {
@@ -156,7 +156,7 @@ async function send(text) {
   if (!online) {
     await new Promise((r) => setTimeout(r, 600));
     typing.remove();
-    addMsg("bot", offlineAnswer(text), { tag: "pre-written answer (model offline)" });
+    addMsg("bot", offlineAnswer(text), { tag: "Pre-written answer (model offline)" });
     sendBtn.disabled = false;
     return;
   }
@@ -184,7 +184,7 @@ async function send(text) {
     typing.remove();
     history.pop();
     setStatus(false);
-    addMsg("bot", offlineAnswer(text), { tag: "pre-written answer (model offline)" });
+    addMsg("bot", offlineAnswer(text), { tag: "Pre-written answer (model offline)" });
   } finally {
     sendBtn.disabled = false;
     input.focus();

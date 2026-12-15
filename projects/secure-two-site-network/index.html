@@ -3,93 +3,93 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>secure two-site network in packet tracer · Bradley McDonald</title>
+  <title>Secure two-site network in Packet Tracer · Bradley McDonald</title>
   <meta name="description" content="a head office and a branch joined through a simulated isp, with separate staff and guest vlans, an acl that stops guest wi-fi reaching staff, dhcp, nat and a wan fault i had to trace to the hardware.">
   <link rel="canonical" href="https://bradleymcdonaldlabs.com/projects/secure-two-site-network/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="stylesheet" href="/styles.css?v=6">
   <link rel="stylesheet" href="/project.css?v=2">
 </head>
 <body>
   <nav class="proj-nav mono" aria-label="Site">
     <a href="/">Bradley McDonald</a>
-    <a href="/#projects">← all projects</a>
+    <a href="/#projects">← All projects</a>
   </nav>
   <main class="proj">
-    <p class="proj-tags mono">[networking] [packet tracer] [cisco] · 2025 · <span class="badge done">complete</span></p>
-    <h1 class="proj-title">secure two-site network in packet tracer</h1>
-    <p class="lead">a head office and a branch joined through a simulated isp, with separate staff and guest vlans, an acl that stops guest wi-fi reaching staff, dhcp, nat and a wan fault i had to trace to the hardware.</p>
-    <div class="toolkit proj-meta"><div class="tk-row"><span class="tk-label mono">skills</span><span>vlans · inter-vlan routing (svis) · extended acls · dhcp · nat overload · static routing · port hardening · troubleshooting</span></div><div class="tk-row"><span class="tk-label mono">tools</span><span>cisco packet tracer 8.2.2</span></div><div class="tk-row"><span class="tk-label mono">good evidence for</span><span>it support · help desk</span></div></div>
+    <p class="proj-tags mono">[Networking] [Packet Tracer] [Cisco] · 2025 · <span class="badge done">Complete</span></p>
+    <h1 class="proj-title">Secure two-site network in Packet Tracer</h1>
+    <p class="lead">A head office and a branch joined through a simulated ISP, with separate staff and guest VLANs, an ACL that stops guest Wi-Fi reaching staff, DHCP, NAT and a WAN fault I had to trace to the hardware.</p>
+    <div class="toolkit proj-meta"><div class="tk-row"><span class="tk-label mono">Skills</span><span>VLANs · inter-VLAN routing (SVIs) · Extended ACLs · DHCP · NAT overload · Static routing · Port hardening · Troubleshooting</span></div><div class="tk-row"><span class="tk-label mono">Tools</span><span>Cisco Packet Tracer 8.2.2</span></div><div class="tk-row"><span class="tk-label mono">Good evidence for</span><span>IT support · Help desk</span></div></div>
     <article class="prose writeup">
-<h2>the problem</h2>
-<p>the brief was a small company with a head office and a new branch. the branch needed staff wi-fi and guest wi-fi, a shared printer, and internet access, and guests must not be able to see anything on the staff side. both sites connect through an isp, which is simulated inside packet tracer too.</p>
-<h2>what i built</h2>
-<figure class="shot"><a href="topology.png?v=2"><img src="topology.png?v=2" alt="the whole network, redrawn from the configs saved in the .pkt file." width="1600" height="1000" loading="lazy"></a><figcaption>the whole network, redrawn from the configs saved in the .pkt file.</figcaption></figure>
+<h2>The problem</h2>
+<p>The brief was a small company with a head office and a new branch. The branch needed staff Wi-Fi and guest Wi-Fi, a shared printer, and internet access, and guests must not be able to see anything on the staff side. Both sites connect through an ISP, which is simulated inside Packet Tracer too.</p>
+<h2>What I built</h2>
+<figure class="shot"><a href="topology.png?v=2"><img src="topology.png?v=2" alt="the whole network, redrawn from the configs saved in the .pkt file." width="1600" height="1000" loading="lazy"></a><figcaption>The whole network, redrawn from the configs saved in the .pkt file.</figcaption></figure>
 
-<p><strong>head office.</strong> a wireless router, a core switch and three department switches (it, sales, finance, three pcs each, all on dhcp) and a server at 192.168.1.10.</p>
-<p><strong>branch office.</strong> this is where most of the work went.</p>
+<p><strong>Head office.</strong> A wireless router, a core switch and three department switches (IT, sales, finance, three PCs each, all on DHCP) and a server at 192.168.1.10.</p>
+<p><strong>Branch office.</strong> This is where most of the work went.</p>
 <ul>
-<li>an edge router (a cisco 2811 i called <code>R-EDGE</code>) faces the isp. it does nat overload, so every inside address shares the one public address on its wan port.</li>
-<li>behind it, a 3560 multilayer switch (<code>L3-3560</code>) does the internal routing. the two are joined by a small routed /30 link (10.99.99.0/30), and the switch sends anything it doesn't know about to the router.</li>
-<li><strong>vlan 10 · staff</strong> (192.168.10.0/24): staff laptops, the staff wi-fi access point and the printer.</li>
-<li><strong>vlan 20 · guest</strong> (192.168.20.0/24): the guest wi-fi access point only.</li>
-<li>the 3560 hands out addresses for both vlans by dhcp, keeping .1 to .20 back for gateways and kit with fixed addresses.</li>
-<li>an extended acl called <code>GUEST_OUT</code> sits inbound on the guest vlan. it drops anything from guest to staff, lets guest traffic out to the internet, and still allows the dhcp requests guests need to get an address.</li>
-<li>unused switch ports (fa0/8 to fa0/23) are shut down so nobody can plug in and land on a vlan, and the access ports use portfast so devices come up quickly.</li>
-<li>both wi-fi networks use a passphrase.</li>
+<li>An edge router (a Cisco 2811 I called <code>R-EDGE</code>) faces the ISP. It does NAT overload, so every inside address shares the one public address on its WAN port.</li>
+<li>Behind it, a 3560 multilayer switch (<code>L3-3560</code>) does the internal routing. The two are joined by a small routed /30 link (10.99.99.0/30), and the switch sends anything it doesn't know about to the router.</li>
+<li><strong>VLAN 10 · Staff</strong> (192.168.10.0/24): staff laptops, the staff Wi-Fi access point and the printer.</li>
+<li><strong>VLAN 20 · Guest</strong> (192.168.20.0/24): the guest Wi-Fi access point only.</li>
+<li>The 3560 hands out addresses for both VLANs by DHCP, keeping .1 to .20 back for gateways and kit with fixed addresses.</li>
+<li>An extended ACL called <code>GUEST_OUT</code> sits inbound on the guest VLAN. It drops anything from guest to staff, lets guest traffic out to the internet, and still allows the DHCP requests guests need to get an address.</li>
+<li>Unused switch ports (Fa0/8 to Fa0/23) are shut down so nobody can plug in and land on a VLAN, and the access ports use portfast so devices come up quickly.</li>
+<li>Both Wi-Fi networks use a passphrase.</li>
 </ul>
-<p><strong>simulated isp.</strong> a 2911 router with dns/dhcp servers and a web server, and a cable modem at each site.</p>
-<p><strong>planning and budget.</strong> before building anything i researched isps, laptops, printers, switches, firewalls and access points, then picked a kit list for the branch: business broadband, a small firewall appliance, an 8-port poe smart switch that can do vlans, one wi-fi 6 access point for both networks, four laptops, a multifunction printer and windows 11 pro licences. it came to <strong>£3,682.80 against a £4,000 budget</strong>, with the last £317.20 kept back as contingency. the work was planned over two weeks in ganttproject.</p>
-<p><strong>the laptops.</strong> the staff laptops got their own lockdown (accounts, permissions, group policy, auditing and mfa), written up separately in <a href="/projects/windows-laptop-hardening/">locking down the laptops</a>.</p>
-<h2>how i tested it</h2>
-<p>the first test was the wan link (see the fault below): checking the interface status went from up/down to up/up and that the router picked up its address from the isp.</p>
-<p>then i tested it from the devices themselves and screenshotted every result in my implementation document:</p>
-<figure class="shot"><a href="screenshot-02.png?v=2"><img src="screenshot-02.png?v=2" alt="six of the checks: guest blocked from staff, everything else working as it should." width="1616" height="1710" loading="lazy"></a><figcaption>six of the checks: guest blocked from staff, everything else working as it should.</figcaption></figure>
+<p><strong>Simulated ISP.</strong> A 2911 router with DNS/DHCP servers and a web server, and a cable modem at each site.</p>
+<p><strong>Planning and budget.</strong> Before building anything I researched ISPs, laptops, printers, switches, firewalls and access points, then picked a kit list for the branch: business broadband, a small firewall appliance, an 8-port PoE smart switch that can do VLANs, one Wi-Fi 6 access point for both networks, four laptops, a multifunction printer and Windows 11 Pro licences. It came to <strong>£3,682.80 against a £4,000 budget</strong>, with the last £317.20 kept back as contingency. The work was planned over two weeks in GanttProject.</p>
+<p><strong>The laptops.</strong> The staff laptops got their own lockdown (accounts, permissions, Group Policy, auditing and MFA), written up separately in <a href="/projects/windows-laptop-hardening/">locking down the laptops</a>.</p>
+<h2>How I tested it</h2>
+<p>The first test was the WAN link (see the fault below): checking the interface status went from up/down to up/up and that the router picked up its address from the ISP.</p>
+<p>Then I tested it from the devices themselves and screenshotted every result in my implementation document:</p>
+<figure class="shot"><a href="screenshot-02.png?v=2"><img src="screenshot-02.png?v=2" alt="six of the checks: guest blocked from staff, everything else working as it should." width="1616" height="1710" loading="lazy"></a><figcaption>Six of the checks: guest blocked from staff, everything else working as it should.</figcaption></figure>
 
 <ul>
-<li><strong>guest to staff: blocked.</strong> a guest laptop pinging the manager's laptop gets "destination host unreachable" from the guest gateway. that's the acl doing its job.</li>
-<li><strong>guest to the router: works.</strong> guests are only cut off from the staff side.</li>
-<li><strong>staff to staff, and staff to the company intranet: works.</strong></li>
-<li><strong>dhcp: right range on each vlan.</strong> a staff laptop gets 192.168.10.x, a guest laptop gets 192.168.20.x, each with the right gateway.</li>
+<li><strong>Guest to staff: blocked.</strong> A guest laptop pinging the manager's laptop gets "destination host unreachable" from the guest gateway. That's the ACL doing its job.</li>
+<li><strong>Guest to the router: works.</strong> Guests are only cut off from the staff side.</li>
+<li><strong>Staff to staff, and staff to the company intranet: works.</strong></li>
+<li><strong>DHCP: right range on each VLAN.</strong> A staff laptop gets 192.168.10.x, a guest laptop gets 192.168.20.x, each with the right gateway.</li>
 </ul>
-<p>a test with no evidence is just a claim, so every one of these has a screenshot behind it.</p>
-<h2>what went wrong (and how i fixed it)</h2>
-<figure class="shot"><a href="screenshot-01.png?v=2"><img src="screenshot-01.png?v=2" alt="how i traced the wan fault, step by step." width="1600" height="400" loading="lazy"></a><figcaption>how i traced the wan fault, step by step.</figcaption></figure>
+<p>A test with no evidence is just a claim, so every one of these has a screenshot behind it.</p>
+<h2>What went wrong (and how I fixed it)</h2>
+<figure class="shot"><a href="screenshot-01.png?v=2"><img src="screenshot-01.png?v=2" alt="how i traced the wan fault, step by step." width="1600" height="400" loading="lazy"></a><figcaption>How I traced the WAN fault, step by step.</figcaption></figure>
 
-<p>the branch router's wan port (fa0/0) sat at <strong>up/down</strong>: the port was on but nothing was talking back. every other link was green, so the problem was between the router and the modem.</p>
-<p>i worked through it in order: cabling, then the interface config (<code>ip address dhcp</code>, <code>no shutdown</code>), then the modem settings. all fine. the actual cause was the modem's interface module. it had a gigabit module (<code>PT-Modem-NM-1CGE</code>) facing a fast ethernet router port. i swapped it for the fast ethernet module (<code>PT-Modem-NM-1CE</code>), the link came straight up/up and the router got its dhcp address from the isp.</p>
-<p>the lesson: if the config looks right and the link still won't come up, stop re-typing commands and check the physical layer.</p>
-<h2>looking back: what i'd improve now</h2>
-<p>the build did everything the brief asked for. coming back to it later with what i know now, i reviewed the saved configs line by line, the same way i'd review someone else's network before signing it off. most of what i found are upgrades rather than faults, and a few are genuine mistakes, which i've marked as such.</p>
-<p><strong>upgrades i'd make now</strong></p>
+<p>The branch router's WAN port (Fa0/0) sat at <strong>up/down</strong>: the port was on but nothing was talking back. Every other link was green, so the problem was between the router and the modem.</p>
+<p>I worked through it in order: cabling, then the interface config (<code>ip address dhcp</code>, <code>no shutdown</code>), then the modem settings. All fine. The actual cause was the modem's interface module. It had a gigabit module (<code>PT-Modem-NM-1CGE</code>) facing a Fast Ethernet router port. I swapped it for the Fast Ethernet module (<code>PT-Modem-NM-1CE</code>), the link came straight up/up and the router got its DHCP address from the ISP.</p>
+<p>The lesson: if the config looks right and the link still won't come up, stop re-typing commands and check the physical layer.</p>
+<h2>Looking back: what I'd improve now</h2>
+<p>The build did everything the brief asked for. Coming back to it later with what I know now, I reviewed the saved configs line by line, the same way I'd review someone else's network before signing it off. Most of what I found are upgrades rather than faults, and a few are genuine mistakes, which I've marked as such.</p>
+<p><strong>Upgrades I'd make now</strong></p>
 <ol>
-<li><strong>stronger evidence.</strong> the screenshots above prove the results from the laptops. i'd also capture <code>show ip dhcp binding</code>, the acl hit counts and <code>show ip nat translations</code>, which prove <em>why</em> it works, not just that it does.</li>
-<li><strong>harden the network kit itself.</strong> i put the effort into separating staff from guests. the next layer is the devices: <code>enable secret</code>, ssh instead of telnet, login banners, <code>service password-encryption</code> and proper hostnames on every device.</li>
-<li><strong>model the firewall.</strong> i budgeted for a firewall appliance, and the brief mentioned an asa. i'd add one to the simulation so the design matches the kit list.</li>
-<li><strong>a more realistic isp.</strong> the simulated isp router has static routes to the private 192.168.x ranges. a real isp would never route to private addresses, and with nat at each site it shouldn't need to. i'd strip those out.</li>
-<li><strong>segment head office too.</strong> head office is one flat network. it would get the same staff/guest vlan treatment as the branch.</li>
+<li><strong>Stronger evidence.</strong> The screenshots above prove the results from the laptops. I'd also capture <code>show ip dhcp binding</code>, the ACL hit counts and <code>show ip nat translations</code>, which prove <em>why</em> it works, not just that it does.</li>
+<li><strong>Harden the network kit itself.</strong> I put the effort into separating staff from guests. The next layer is the devices: <code>enable secret</code>, SSH instead of Telnet, login banners, <code>service password-encryption</code> and proper hostnames on every device.</li>
+<li><strong>Model the firewall.</strong> I budgeted for a firewall appliance, and the brief mentioned an ASA. I'd add one to the simulation so the design matches the kit list.</li>
+<li><strong>A more realistic ISP.</strong> The simulated ISP router has static routes to the private 192.168.x ranges. A real ISP would never route to private addresses, and with NAT at each site it shouldn't need to. I'd strip those out.</li>
+<li><strong>Segment head office too.</strong> Head office is one flat network. It would get the same staff/guest VLAN treatment as the branch.</li>
 </ol>
-<p><strong>mistakes i'd fix</strong></p>
+<p><strong>Mistakes I'd fix</strong></p>
 <ol start="6">
-<li><strong>nat set the wrong way round.</strong> <code>R-EDGE</code> has <code>ip nat inside</code> on both ports. the wan port (fa0/0) should be <code>ip nat outside</code>. the isp routes in point 4 hid this: traffic got through by plain routing, so it looked like nat was working. it's a good example of why "it works" isn't the same as "it's configured right".</li>
-<li><strong>loose ends.</strong> dhcp pools are set up on both the router and the 3560 (only the 3560 should hand out addresses), port fa0/7 is in the guest vlan but not shut down, and there's a leftover vlan 30 in the acl and nat list.</li>
-<li><strong>the document didn't match the build.</strong> my original write-up gave the printer and the staff access point 192.168.10.1, which is the staff gateway (in the build the printer actually got 192.168.10.21, so the network was fine). it also says the router had ssh, which the saved config doesn't.</li>
+<li><strong>NAT set the wrong way round.</strong> <code>R-EDGE</code> has <code>ip nat inside</code> on both ports. The WAN port (Fa0/0) should be <code>ip nat outside</code>. The ISP routes in point 4 hid this: traffic got through by plain routing, so it looked like NAT was working. It's a good example of why "it works" isn't the same as "it's configured right".</li>
+<li><strong>Loose ends.</strong> DHCP pools are set up on both the router and the 3560 (only the 3560 should hand out addresses), port Fa0/7 is in the guest VLAN but not shut down, and there's a leftover VLAN 30 in the ACL and NAT list.</li>
+<li><strong>The document didn't match the build.</strong> My original write-up gave the printer and the staff access point 192.168.10.1, which is the staff gateway (in the build the printer actually got 192.168.10.21, so the network was fine). It also says the router had SSH, which the saved config doesn't.</li>
 </ol>
-<h2>what this shows an employer</h2>
+<h2>What this shows an employer</h2>
 <ul>
-<li>i can build and segment a small network from scratch: vlans, dhcp, inter-vlan routing, nat and acls.</li>
-<li>i troubleshoot in a logical order and find the real cause, not just a workaround.</li>
-<li>i go back over finished work with fresh eyes, and can tell the difference between an upgrade and a genuine mistake, and explain both.</li>
+<li>I can build and segment a small network from scratch: VLANs, DHCP, inter-VLAN routing, NAT and ACLs.</li>
+<li>I troubleshoot in a logical order and find the real cause, not just a workaround.</li>
+<li>I go back over finished work with fresh eyes, and can tell the difference between an upgrade and a genuine mistake, and explain both.</li>
 </ul>
     </article>
-    <aside class="downloads"><h2 class="mini-h mono">files</h2><p><strong>original coursework:</strong> my troubleshooting log and the device configs, as i handed them in (the assignment brief isn&#x27;t mine, so it&#x27;s left out). the write-up above is the short version, and how i&#x27;d explain it now.</p><p><strong>packet tracer file:</strong> <code>secure-two-site-network.pkt</code>, saved in packet tracer 8.2.2 (open it in 8.2.2 or newer). to try it: from a guest laptop, ping a staff laptop (should fail), then ping the isp web server (should work).</p><p class="dl-row"><a class="dl mono" href="secure-two-site-network.pkt" download>download .pkt ↓ <small>150 kb</small></a><a class="dl mono" href="original.pdf" type="application/pdf">original coursework (pdf) ↓ <small>5 pages · 58 kb</small></a></p></aside>
-    <p class="proj-back mono"><a href="/#projects">← back to all projects</a> · <a href="/#contact">say hello</a></p>
+    <aside class="downloads"><h2 class="mini-h mono">Files</h2><p><strong>Original coursework:</strong> my troubleshooting log and the device configs, as I handed them in (the assignment brief isn&#x27;t mine, so it&#x27;s left out). The write-up above is the short version, and how I&#x27;d explain it now.</p><p><strong>Packet Tracer file:</strong> <code>secure-two-site-network.pkt</code>, saved in Packet Tracer 8.2.2 (open it in 8.2.2 or newer). To try it: from a guest laptop, ping a staff laptop (should fail), then ping the ISP web server (should work).</p><p class="dl-row"><a class="dl mono" href="secure-two-site-network.pkt" download>Download .pkt ↓ <small>150 KB</small></a><a class="dl mono" href="original.pdf" type="application/pdf">Original coursework (PDF) ↓ <small>5 pages · 58 KB</small></a></p></aside>
+    <p class="proj-back mono"><a href="/#projects">← Back to all projects</a> · <a href="/#contact">Say hello</a></p>
   </main>
   <footer class="footer mono">
     <span>© 2026 Bradley McDonald</span>
-    <span>no trackers · <a href="#">back to top ↑</a></span>
+    <span>No trackers · <a href="#">Back to top ↑</a></span>
   </footer>
 </body>
 </html>

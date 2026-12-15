@@ -74,5 +74,4 @@ The chat function reads `LITELLM_URL`, `LITELLM_KEY`, `MODEL_NAME` and `ALLOWED_
 
 - Email: [11mcdonaldbradley@gmail.com](mailto:11mcdonaldbradley@gmail.com)
 - LinkedIn: [bradley-mcdonald](https://www.linkedin.com/in/bradley-mcdonald-it/)
-- GitHub: [Brad-McD](https://github.com/Brad-McD)
 - TryHackMe: [brad.mc](https://tryhackme.com/p/brad.mc)
