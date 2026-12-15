@@ -203,7 +203,7 @@ a.proj-card:hover .more { color: var(--red); }
 .footer a { color: var(--ink-3); }
 
 /* ===== Reveal ===== */
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .8s ease; }
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .45s ease, transform .45s ease; }
 .reveal.visible { opacity: 1; transform: none; }
 
 /* ===== Responsive ===== */
