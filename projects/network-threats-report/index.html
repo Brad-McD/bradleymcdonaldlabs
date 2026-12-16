@@ -3,56 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>network threats explained for office staff · Bradley McDonald</title>
+  <title>Network threats explained for office staff · Bradley McDonald</title>
   <meta name="description" content="a staff report for a growing (fictional) company on the threats its network faces, from ddos and phishing to rogue access points, and the controls that stop them, written for people who aren&#x27;t in it.">
   <link rel="canonical" href="https://bradleymcdonaldlabs.com/projects/network-threats-report/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="stylesheet" href="/styles.css?v=9">
   <link rel="stylesheet" href="/project.css?v=2">
 </head>
 <body>
   <nav class="proj-nav mono" aria-label="Site">
     <a href="/">Bradley McDonald</a>
-    <a href="/#projects">← all projects</a>
+    <a href="/#projects">← All projects</a>
   </nav>
   <main class="proj">
-    <p class="proj-tags mono">[security] [awareness] [documentation] · 2025 · <span class="badge done">complete</span></p>
-    <h1 class="proj-title">network threats explained for office staff</h1>
-    <p class="lead">a staff report for a growing (fictional) company on the threats its network faces, from ddos and phishing to rogue access points, and the controls that stop them, written for people who aren&#x27;t in it.</p>
-    <div class="toolkit proj-meta"><div class="tk-row"><span class="tk-label mono">skills</span><span>threat awareness · email security (spf · dkim · dmarc) · wireless security · access control · ids and firewalls · technical writing</span></div><div class="tk-row"><span class="tk-label mono">good evidence for</span><span>help desk · soc l1</span></div></div>
+    <p class="proj-tags mono">[Security] [Awareness] [Documentation] · 2025 · <span class="badge done">Complete</span></p>
+    <h1 class="proj-title">Network threats explained for office staff</h1>
+    <p class="lead">A staff report for a growing (fictional) company on the threats its network faces, from DDoS and phishing to rogue access points, and the controls that stop them, written for people who aren&#x27;t in IT.</p>
+    <div class="toolkit proj-meta"><div class="tk-row"><span class="tk-label mono">Skills</span><span>Threat awareness · Email security (SPF · DKIM · DMARC) · Wireless security · Access control · IDS and firewalls · Technical writing</span></div><div class="tk-row"><span class="tk-label mono">Good evidence for</span><span>Help desk · SOC L1</span></div></div>
     <article class="prose writeup">
-<h2>the problem</h2>
-<p>acme inc (a scenario company) was growing fast and leaning more on cloud services and connected devices. the brief was a report for staff explaining what could go wrong with the network, why attackers do it, and what protects them, without assuming they work in it.</p>
-<h2>what i built</h2>
-<p>a report of about 10,000 words, in five parts.</p>
+<h2>The problem</h2>
+<p>Acme Inc (a scenario company) was growing fast and leaning more on cloud services and connected devices. The brief was a report for staff explaining what could go wrong with the network, why attackers do it, and what protects them, without assuming they work in IT.</p>
+<h2>What I built</h2>
+<p>A report of about 10,000 words, in five parts.</p>
 <ul>
-<li><strong>types of attack:</strong> dos and ddos (with the 2016 dyn attack, where hijacked smart devices took down twitter, netflix and spotify), backdoors, spoofing, brute force, software exploits, and the malware family (viruses, worms, trojans, rootkits, spyware, ransomware).</li>
-<li><strong>where attacks come from:</strong> malicious and accidental insiders, phishing, rogue access points, man-in-the-middle, wardriving and business email compromise, plus the motives behind them (money, espionage, revenge, ideology, extortion).</li>
-<li><strong>email security:</strong> spam filtering, how spf, dkim and dmarc stop someone sending email pretending to be you, s/mime, and how to spot a phishing email.</li>
-<li><strong>wireless and devices:</strong> site surveys, mac filtering, wep vs wpa and why wep is broken, and the security features on routers, switches and access points.</li>
-<li><strong>controls:</strong> logins, mfa, biometrics, smart cards and single sign-on; dac, mac and rbac; certificates and encryption (and how to get data back if keys are lost); ids, firewalls, antivirus, file and folder monitoring, honeypots and alerting.</li>
+<li><strong>Types of attack:</strong> DoS and DDoS (with the 2016 Dyn attack, where hijacked smart devices took down Twitter, Netflix and Spotify), backdoors, spoofing, brute force, software exploits, and the malware family (viruses, worms, trojans, rootkits, spyware, ransomware).</li>
+<li><strong>Where attacks come from:</strong> malicious and accidental insiders, phishing, rogue access points, man-in-the-middle, wardriving and business email compromise, plus the motives behind them (money, espionage, revenge, ideology, extortion).</li>
+<li><strong>Email security:</strong> spam filtering, how SPF, DKIM and DMARC stop someone sending email pretending to be you, S/MIME, and how to spot a phishing email.</li>
+<li><strong>Wireless and devices:</strong> site surveys, MAC filtering, WEP vs WPA and why WEP is broken, and the security features on routers, switches and access points.</li>
+<li><strong>Controls:</strong> logins, MFA, biometrics, smart cards and single sign-on; DAC, MAC and RBAC; certificates and encryption (and how to get data back if keys are lost); IDS, firewalls, antivirus, file and folder monitoring, honeypots and alerting.</li>
 </ul>
-<h2>how i tested it</h2>
-<p>there's no ping test for a report. the check is whether the reader can use it, so i tried to write it for staff rather than an examiner: real examples instead of bare definitions, and each threat paired with what protects against it.</p>
-<h2>what went wrong (and how i fixed it)</h2>
-<p>honestly, it's too long. 10,000 words is a reference document, not something staff will read on a monday morning.</p>
-<h2>what i'd do next</h2>
-<p>cut it down to a one-page "how to spot phishing" sheet and a short "what to do if something looks wrong" guide, which are the two things staff actually need. the long version can stay as the reference for the it team.</p>
-<h2>what this shows an employer</h2>
+<h2>How I tested it</h2>
+<p>There's no ping test for a report. The check is whether the reader can use it, so I tried to write it for staff rather than an examiner: real examples instead of bare definitions, and each threat paired with what protects against it.</p>
+<h2>What went wrong (and how I fixed it)</h2>
+<p>Honestly, it's too long. 10,000 words is a reference document, not something staff will read on a Monday morning.</p>
+<h2>What I'd do next</h2>
+<p>Cut it down to a one-page "how to spot phishing" sheet and a short "what to do if something looks wrong" guide, which are the two things staff actually need. The long version can stay as the reference for the IT team.</p>
+<h2>What this shows an employer</h2>
 <ul>
-<li>i know the common threats and the controls for each, which is the base knowledge for security+ and soc work.</li>
-<li>i can explain security to non-technical people in plain terms, which matters on a help desk when you're the one telling someone why they can't click that link.</li>
-<li>i can be honest about my own mistakes.</li>
+<li>I know the common threats and the controls for each, which is the base knowledge for Security+ and SOC work.</li>
+<li>I can explain security to non-technical people in plain terms, which matters on a help desk when you're the one telling someone why they can't click that link.</li>
+<li>I can be honest about my own mistakes.</li>
 </ul>
     </article>
-    <aside class="downloads"><h2 class="mini-h mono">files</h2><p><strong>original coursework:</strong> the full document as i handed it in, unshortened. the write-up above is the short version, and how i&#x27;d explain it now.</p><p class="dl-row"><a class="dl mono" href="original.pdf" type="application/pdf">original coursework (pdf) ↓ <small>27 pages · 128 kb</small></a></p></aside>
-    <p class="proj-back mono"><a href="/#projects">← back to all projects</a> · <a href="/#contact">say hello</a></p>
+    <aside class="downloads"><h2 class="mini-h mono">Files</h2><p><strong>Original coursework:</strong> the full document as I handed it in, unshortened. The write-up above is the short version, and how I&#x27;d explain it now.</p><p class="dl-row"><a class="dl mono" href="original.pdf" type="application/pdf">Original coursework (PDF) ↓ <small>27 pages · 128 KB</small></a></p></aside>
+    <p class="proj-back mono"><a href="/#projects">← Back to all projects</a> · <a href="/#contact">Say hello</a></p>
   </main>
   <footer class="footer mono">
     <span>© 2026 Bradley McDonald</span>
-    <span>no trackers · <a href="#">back to top ↑</a></span>
+    <span>No trackers · <a href="#">Back to top ↑</a></span>
   </footer>
 </body>
 </html>

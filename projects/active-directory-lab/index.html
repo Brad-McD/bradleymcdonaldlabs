@@ -3,197 +3,197 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>active directory home lab · Bradley McDonald</title>
+  <title>Active Directory home lab · Bradley McDonald</title>
   <meta name="description" content="a four-machine active directory lab in vmware: a windows server 2025 domain controller, a domain-joined windows 11 pc, splunk collecting windows and sysmon logs, and kali for simulated attacks. part 2 runs it like a help desk: ous, agdlp groups, file shares, group policy proven with gpresult, and ten logged tickets.">
   <link rel="canonical" href="https://bradleymcdonaldlabs.com/projects/active-directory-lab/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="stylesheet" href="/styles.css?v=9">
   <link rel="stylesheet" href="/project.css?v=3">
 </head>
 <body>
   <nav class="proj-nav mono" aria-label="Site">
     <a href="/">Bradley McDonald</a>
-    <a href="/#projects">← all projects</a>
+    <a href="/#projects">← All projects</a>
   </nav>
   <main class="proj">
-    <p class="proj-tags mono">[active directory] [group policy] [help desk] [splunk] [vmware] · dec 2026 · <span class="badge done">done</span></p>
-    <h1 class="proj-title">active directory home lab</h1>
-    <p class="lead">a small company network on one pc: a windows server domain controller, a windows 11 pc joined to the domain, a splunk server collecting logs from both, and a kali machine to attack them with. i built it to learn active directory properly and to see what an attack looks like from the defender's side. in <a href="#part2">part 2</a> i ran the same domain like a help desk: ous, groups, file shares, group policy and ten logged tickets.</p>
-    <div class="toolkit proj-meta"><div class="tk-row"><span class="tk-label mono">skills</span><span>active directory domain services · dns · joining a pc to a domain · user accounts and ous · agdlp groups · share and ntfs permissions · group policy and gpresult · delegation and least privilege · ticket handling · virtual networking · linux server admin · log forwarding · siem searches · troubleshooting</span></div><div class="tk-row"><span class="tk-label mono">tools</span><span>vmware workstation pro · windows server 2025 · windows 11 enterprise · ubuntu server · splunk enterprise and universal forwarder · sysmon (sysmon-modular config) · kali linux · atomic red team · powershell · ssh/scp</span></div><div class="tk-row"><span class="tk-label mono">good evidence for</span><span>it support · help desk · soc l1</span></div></div>
+    <p class="proj-tags mono">[Active Directory] [Group Policy] [Help desk] [Splunk] [VMware] · Dec 2026 · <span class="badge done">Done</span></p>
+    <h1 class="proj-title">Active Directory home lab</h1>
+    <p class="lead">A small company network on one PC: a Windows Server domain controller, a Windows 11 PC joined to the domain, a Splunk server collecting logs from both, and a Kali machine to attack them with. I built it to learn Active Directory properly and to see what an attack looks like from the defender's side. In <a href="#part2">part 2</a> I ran the same domain like a help desk: OUs, groups, file shares, Group Policy and ten logged tickets.</p>
+    <div class="toolkit proj-meta"><div class="tk-row"><span class="tk-label mono">Skills</span><span>Active Directory Domain Services · DNS · Joining a PC to a domain · User accounts and OUs · AGDLP groups · Share and NTFS permissions · Group Policy and gpresult · Delegation and least privilege · Ticket handling · Virtual networking · Linux server admin · Log forwarding · SIEM searches · Troubleshooting</span></div><div class="tk-row"><span class="tk-label mono">Tools</span><span>VMware Workstation Pro · Windows Server 2025 · Windows 11 Enterprise · Ubuntu Server · Splunk Enterprise and Universal Forwarder · Sysmon (sysmon-modular config) · Kali Linux · Atomic Red Team · PowerShell · SSH/SCP</span></div><div class="tk-row"><span class="tk-label mono">Good evidence for</span><span>IT support · Help desk · SOC L1</span></div></div>
 
     <div class="stats" role="list">
-      <div class="stat" role="listitem"><b>4</b><span>virtual machines on one isolated nat network</span></div>
-      <div class="stat" role="listitem"><b>2</b><span>windows machines sending logs to splunk</span></div>
-      <div class="stat" role="listitem"><b>12</b><span>problems hit and fixed along the way</span></div>
-      <div class="stat" role="listitem"><b>3</b><span>simulated attacks, each mapped to mitre att&amp;ck</span></div>
-      <div class="stat good" role="listitem"><b>42</b><span>failed logons splunk caught before the brute force got in</span></div>
+      <div class="stat" role="listitem"><b>4</b><span>Virtual machines on one isolated NAT network</span></div>
+      <div class="stat" role="listitem"><b>2</b><span>Windows machines sending logs to Splunk</span></div>
+      <div class="stat" role="listitem"><b>12</b><span>Problems hit and fixed along the way</span></div>
+      <div class="stat" role="listitem"><b>3</b><span>Simulated attacks, each mapped to MITRE ATT&amp;CK</span></div>
+      <div class="stat good" role="listitem"><b>42</b><span>Failed logons Splunk caught before the brute force got in</span></div>
     </div>
 
     <nav class="toc" aria-label="On this page">
-      <h2 class="mini-h mono">on this page</h2>
+      <h2 class="mini-h mono">On this page</h2>
       <ol class="mono">
-        <li><a href="#what">what i built</a></li>
-        <li><a href="#why">why</a></li>
-        <li><a href="#design">lab design</a></li>
-        <li><a href="#build">the build</a></li>
-        <li><a href="#ad">active directory</a></li>
-        <li><a href="#splunk">attacks and detection in splunk</a></li>
-        <li><a href="#problems">problems and fixes</a></li>
-        <li><a href="#next">what i learned and what's next</a></li>
-        <li><a href="#employer">what this shows an employer</a></li>
-        <li><a href="#part2">part 2: running it like a help desk</a></li>
-        <li><a href="#structure">ous, groups and shares</a></li>
-        <li><a href="#gpo">group policy</a></li>
-        <li><a href="#tickets">the ticket log</a></li>
-        <li><a href="#three">three tickets in full</a></li>
-        <li><a href="#problems2">what went wrong in part 2</a></li>
-        <li><a href="#next2">what's next, and what part 2 shows</a></li>
+        <li><a href="#what">What I built</a></li>
+        <li><a href="#why">Why</a></li>
+        <li><a href="#design">Lab design</a></li>
+        <li><a href="#build">The build</a></li>
+        <li><a href="#ad">Active Directory</a></li>
+        <li><a href="#splunk">Attacks and detection in Splunk</a></li>
+        <li><a href="#problems">Problems and fixes</a></li>
+        <li><a href="#next">What I learned and what's next</a></li>
+        <li><a href="#employer">What this shows an employer</a></li>
+        <li><a href="#part2">Part 2: running it like a help desk</a></li>
+        <li><a href="#structure">OUs, groups and shares</a></li>
+        <li><a href="#gpo">Group Policy</a></li>
+        <li><a href="#tickets">The ticket log</a></li>
+        <li><a href="#three">Three tickets in full</a></li>
+        <li><a href="#problems2">What went wrong in part 2</a></li>
+        <li><a href="#next2">What's next, and what part 2 shows</a></li>
       </ol>
     </nav>
 
     <article class="prose writeup">
 
-<h2 id="what">01 · what i built</h2>
-<p>four virtual machines in vmware workstation, all on one private network inside my pc:</p>
+<h2 id="what">01 · What I built</h2>
+<p>Four virtual machines in VMware Workstation, all on one private network inside my PC:</p>
 <ul>
-<li><strong>ADDC01</strong>, a windows server 2025 domain controller that also runs dns for the domain.</li>
-<li><strong>Target-PC</strong>, a windows 11 enterprise workstation joined to that domain, like a normal staff pc.</li>
-<li><strong>Splunk</strong>, an ubuntu server running splunk enterprise as the siem.</li>
+<li><strong>ADDC01</strong>, a Windows Server 2025 domain controller that also runs DNS for the domain.</li>
+<li><strong>Target-PC</strong>, a Windows 11 Enterprise workstation joined to that domain, like a normal staff PC.</li>
+<li><strong>Splunk</strong>, an Ubuntu Server running Splunk Enterprise as the SIEM.</li>
 <li><strong>Kali</strong>, the attacker.</li>
 </ul>
-<p>both windows machines run sysmon and the splunk universal forwarder, so their windows event logs and sysmon logs land in splunk. i then attacked the workstation from kali and with atomic red team, and went looking for the evidence in splunk.</p>
-<p>i followed mydfir's five-part "active directory project" on youtube. it's built in virtualbox, and i used vmware, so every networking and file-sharing step had to be translated rather than copied. that's where most of what i learned came from.</p>
-<figure class="shot diagram"><a href="lab-layout.svg"><img src="lab-layout.svg" alt="lab layout: my pc runs vmware workstation with one nat network, 192.168.10.0/24, gateway .2. ADDC01 (windows server 2025, domain controller and dns, .7) and Target-PC (windows 11, domain-joined, .100) both run sysmon and the universal forwarder and send logs to Splunk (ubuntu, .10, port 9997). Kali (.250) runs simulated attacks against Target-PC." width="720" height="640" loading="lazy"></a><figcaption>everything lives on one vmware nat network inside my pc. the red arrows are logs, the dashed arrow is the simulated attack.</figcaption></figure>
+<p>Both Windows machines run Sysmon and the Splunk Universal Forwarder, so their Windows event logs and Sysmon logs land in Splunk. I then attacked the workstation from Kali and with Atomic Red Team, and went looking for the evidence in Splunk.</p>
+<p>I followed MyDFIR's five-part "Active Directory project" on YouTube. It's built in VirtualBox, and I used VMware, so every networking and file-sharing step had to be translated rather than copied. That's where most of what I learned came from.</p>
+<figure class="shot diagram"><a href="lab-layout.svg"><img src="lab-layout.svg" alt="lab layout: my pc runs vmware workstation with one nat network, 192.168.10.0/24, gateway .2. ADDC01 (windows server 2025, domain controller and dns, .7) and Target-PC (windows 11, domain-joined, .100) both run sysmon and the universal forwarder and send logs to Splunk (ubuntu, .10, port 9997). Kali (.250) runs simulated attacks against Target-PC." width="720" height="640" loading="lazy"></a><figcaption>Everything lives on one VMware NAT network inside my PC. The red arrows are logs, the dashed arrow is the simulated attack.</figcaption></figure>
 
-<h2 id="why">02 · why</h2>
-<p>almost every it support and help desk job advert asks for active directory, and almost every soc job asks for siem experience. i wanted both, hands on, instead of just reading about them.</p>
+<h2 id="why">02 · Why</h2>
+<p>Almost every IT support and help desk job advert asks for Active Directory, and almost every SOC job asks for SIEM experience. I wanted both, hands on, instead of just reading about them.</p>
 <ul>
-<li><strong>active directory:</strong> build a domain from nothing, join a pc to it and manage its users, the day-to-day of a help desk.</li>
-<li><strong>the defender's side:</strong> see what real attacks leave behind in the logs, and learn to find it in a siem.</li>
-<li><strong>troubleshooting:</strong> a tutorial in a different hypervisor guaranteed things would break. they did.</li>
+<li><strong>Active Directory:</strong> build a domain from nothing, join a PC to it and manage its users, the day-to-day of a help desk.</li>
+<li><strong>The defender's side:</strong> see what real attacks leave behind in the logs, and learn to find it in a SIEM.</li>
+<li><strong>Troubleshooting:</strong> a tutorial in a different hypervisor guaranteed things would break. They did.</li>
 </ul>
 
-<h2 id="design">03 · lab design</h2>
+<h2 id="design">03 · Lab design</h2>
 <table>
-<thead><tr><th>vm</th><th>os</th><th>role</th><th>ip</th><th>resources</th></tr></thead>
+<thead><tr><th>VM</th><th>OS</th><th>Role</th><th>IP</th><th>Resources</th></tr></thead>
 <tbody>
-<tr><td>ADDC01</td><td>windows server 2025 standard (desktop experience)</td><td>domain controller + dns, sysmon + forwarder</td><td>192.168.10.7</td><td>2 vcpu, 2–4 gb, 60 gb</td></tr>
-<tr><td>Target-PC</td><td>windows 11 enterprise</td><td>domain-joined workstation, sysmon + forwarder</td><td>192.168.10.100</td><td>2 vcpu, 4 gb, 64 gb, virtual tpm</td></tr>
-<tr><td>Splunk</td><td>ubuntu server</td><td>splunk enterprise (siem)</td><td>192.168.10.10</td><td>2 vcpu, 4–8 gb, 100 gb</td></tr>
-<tr><td>Kali</td><td>kali linux</td><td>attacker</td><td>192.168.10.250</td><td>my existing vm</td></tr>
+<tr><td>ADDC01</td><td>Windows Server 2025 Standard (Desktop Experience)</td><td>Domain controller + DNS, Sysmon + forwarder</td><td>192.168.10.7</td><td>2 vCPU, 2–4 GB, 60 GB</td></tr>
+<tr><td>Target-PC</td><td>Windows 11 Enterprise</td><td>Domain-joined workstation, Sysmon + forwarder</td><td>192.168.10.100</td><td>2 vCPU, 4 GB, 64 GB, virtual TPM</td></tr>
+<tr><td>Splunk</td><td>Ubuntu Server</td><td>Splunk Enterprise (SIEM)</td><td>192.168.10.10</td><td>2 vCPU, 4–8 GB, 100 GB</td></tr>
+<tr><td>Kali</td><td>Kali Linux</td><td>Attacker</td><td>192.168.10.250</td><td>My existing VM</td></tr>
 </tbody>
 </table>
 <ul>
-<li><strong>network:</strong> vmware's nat network (vmnet8), re-addressed to 192.168.10.0/24. the gateway is 192.168.10.2, and i moved the dhcp range to .150–.199 so it can never hand out one of my static addresses.</li>
-<li><strong>splunk:</strong> web interface on port 8000, receiving forwarded logs on port 9997, into an index called <code>endpoint</code>.</li>
-<li><strong>logs collected:</strong> windows application, security and system logs, plus sysmon, using olaf hartong's sysmon-modular config.</li>
-<li><strong>snapshots:</strong> i took one at each working stage (base installs, logging working, before the attack tests) so i could roll back instead of rebuilding.</li>
+<li><strong>Network:</strong> VMware's NAT network (VMnet8), re-addressed to 192.168.10.0/24. The gateway is 192.168.10.2, and I moved the DHCP range to .150–.199 so it can never hand out one of my static addresses.</li>
+<li><strong>Splunk:</strong> web interface on port 8000, receiving forwarded logs on port 9997, into an index called <code>endpoint</code>.</li>
+<li><strong>Logs collected:</strong> Windows application, security and system logs, plus Sysmon, using Olaf Hartong's sysmon-modular config.</li>
+<li><strong>Snapshots:</strong> I took one at each working stage (base installs, logging working, before the attack tests) so I could roll back instead of rebuilding.</li>
 </ul>
 
-<h2 id="build">04 · the build</h2>
+<h2 id="build">04 · The build</h2>
 <ol>
-<li><strong>downloads:</strong> vmware workstation pro (free), the windows server 2025 and windows 11 enterprise evaluation isos, ubuntu server, splunk enterprise, the universal forwarder and sysmon.</li>
-<li><strong>network:</strong> re-addressed vmnet8 to 192.168.10.0/24 in vmware's virtual network editor.</li>
-<li><strong>splunk server:</strong> ubuntu server with a static ip and ssh, the disk extended to use all 100 gb, updates applied. copied the splunk installer over with <code>scp</code>, installed it, created the <code>endpoint</code> index and turned on receiving on 9997.</li>
-<li><strong>windows machines:</strong> built ADDC01 and Target-PC from the isos by hand (not vmware's easy install), renamed them and gave them static ips.</li>
-<li><strong>logging:</strong> installed sysmon, the universal forwarder and an <code>inputs.conf</code> on both, then proved both hosts were reporting with <code>index=endpoint | stats count by host</code>.</li>
-<li><strong>active directory:</strong> promoted ADDC01 to a domain controller, pointed Target-PC's dns at it, joined Target-PC to the domain and created users.</li>
-<li><strong>attacks:</strong> ran simulated attacks from kali and atomic red team against Target-PC, then searched for them in splunk.</li>
+<li><strong>Downloads:</strong> VMware Workstation Pro (free), the Windows Server 2025 and Windows 11 Enterprise evaluation ISOs, Ubuntu Server, Splunk Enterprise, the Universal Forwarder and Sysmon.</li>
+<li><strong>Network:</strong> re-addressed VMnet8 to 192.168.10.0/24 in VMware's Virtual Network Editor.</li>
+<li><strong>Splunk server:</strong> Ubuntu Server with a static IP and SSH, the disk extended to use all 100 GB, updates applied. Copied the Splunk installer over with <code>scp</code>, installed it, created the <code>endpoint</code> index and turned on receiving on 9997.</li>
+<li><strong>Windows machines:</strong> built ADDC01 and Target-PC from the ISOs by hand (not VMware's Easy Install), renamed them and gave them static IPs.</li>
+<li><strong>Logging:</strong> installed Sysmon, the Universal Forwarder and an <code>inputs.conf</code> on both, then proved both hosts were reporting with <code>index=endpoint | stats count by host</code>.</li>
+<li><strong>Active Directory:</strong> promoted ADDC01 to a domain controller, pointed Target-PC's DNS at it, joined Target-PC to the domain and created users.</li>
+<li><strong>Attacks:</strong> ran simulated attacks from Kali and Atomic Red Team against Target-PC, then searched for them in Splunk.</li>
 </ol>
 
-<h2 id="ad">05 · active directory</h2>
-<p>i promoted ADDC01 to a domain controller for a brand new domain, <code>ADlab.local</code> (<code>ADLAB</code> for short), with dns running on the same server. then i pointed Target-PC's dns at ADDC01, joined it to the domain, and created domain users, including <code>tsmith</code>, the account i attack in the next section.</p>
-<p>the one rule that matters most here: a domain-joined pc has to use the domain controller for dns. Target-PC can only find the domain because its dns points at ADDC01 (192.168.10.7), not at the internet. a lot of "can't join the domain" and "can't log in" problems come back to dns.</p>
-<p>you can see the domain working in the logs too. when tsmith logs on to Target-PC, the workstation reports the logon as <code>ADLAB\tsmith</code>, and the password check itself shows up on the domain controller (event 4776), not on the pc.</p>
+<h2 id="ad">05 · Active Directory</h2>
+<p>I promoted ADDC01 to a domain controller for a brand new domain, <code>ADlab.local</code> (<code>ADLAB</code> for short), with DNS running on the same server. Then I pointed Target-PC's DNS at ADDC01, joined it to the domain, and created domain users, including <code>tsmith</code>, the account I attack in the next section.</p>
+<p>The one rule that matters most here: a domain-joined PC has to use the domain controller for DNS. Target-PC can only find the domain because its DNS points at ADDC01 (192.168.10.7), not at the internet. A lot of "can't join the domain" and "can't log in" problems come back to DNS.</p>
+<p>You can see the domain working in the logs too. When tsmith logs on to Target-PC, the workstation reports the logon as <code>ADLAB\tsmith</code>, and the password check itself shows up on the domain controller (event 4776), not on the PC.</p>
 
-<h2 id="splunk">06 · attacks and detection in splunk</h2>
-<p>first, proof that the logging works. every windows event and sysmon event from both machines lands in the <code>endpoint</code> index, and sysmon-modular tags many events with the matching mitre att&amp;ck technique, which makes searching much easier.</p>
-<figure class="shot narrow"><a href="sysmon-event-fields.png"><img src="sysmon-event-fields.png" alt="a sysmon event from Target-PC in splunk, opened up to show its fields: host Target-PC, source sysmon operational, technique_id T1574.010, technique_name services, index endpoint." width="649" height="545" loading="lazy"></a><figcaption>a sysmon event from Target-PC in splunk. the config labels it with an att&amp;ck technique id before i've even searched for anything.</figcaption></figure>
-<p>then three simulated attacks, all inside the isolated lab, against machines i built for it.</p>
+<h2 id="splunk">06 · Attacks and detection in Splunk</h2>
+<p>First, proof that the logging works. Every Windows event and Sysmon event from both machines lands in the <code>endpoint</code> index, and sysmon-modular tags many events with the matching MITRE ATT&amp;CK technique, which makes searching much easier.</p>
+<figure class="shot narrow"><a href="sysmon-event-fields.png"><img src="sysmon-event-fields.png" alt="a sysmon event from Target-PC in splunk, opened up to show its fields: host Target-PC, source sysmon operational, technique_id T1574.010, technique_name services, index endpoint." width="649" height="545" loading="lazy"></a><figcaption>A Sysmon event from Target-PC in Splunk. The config labels it with an ATT&amp;CK technique ID before I've even searched for anything.</figcaption></figure>
+<p>Then three simulated attacks, all inside the isolated lab, against machines I built for it.</p>
 
-<h3>attack 1: password guessing over remote desktop (att&amp;ck t1110.001)</h3>
-<p>from kali, i made a short wordlist from the first 20 entries of rockyou.txt, a well-known leaked password list, and added tsmith's lab password after them, so the attack would be quick and end in a success. then i pointed crowbar at remote desktop on Target-PC.</p>
-<figure class="shot"><a href="kali-crowbar-rdp.png"><img src="kali-crowbar-rdp.png" alt="crowbar on kali running an rdp attack against 192.168.10.100 for user tsmith with passwords.txt, ending in rdp-success. the password is redacted." width="1116" height="136" loading="lazy"></a><figcaption>crowbar found tsmith's password in about a second. i've blacked out the password, even though it's only a lab account.</figcaption></figure>
-<p>then i switched sides. searching splunk for <code>index=endpoint tsmith</code> brought back 54 events, and breaking them down by event code tells the whole story:</p>
-<figure class="shot narrow"><a href="splunk-eventcodes.png"><img src="splunk-eventcodes.png" alt="splunk field summary for EventCode across the tsmith events: 4625 42 times, 4738 3, 4624 2, 4634 2, 4776 2, 4720 1, 4722 1, 4724 1." width="882" height="539" loading="lazy"></a><figcaption>42 failed logons (4625), then successful ones (4624). the 4720, 4722 and 4724 events are me creating and setting up the account earlier.</figcaption></figure>
-<figure class="shot narrow"><a href="splunk-4624-from-kali.png"><img src="splunk-4624-from-kali.png" alt="the full 4624 event: an account was successfully logged on to Target-PC.ADlab.local, logon type 3, account tsmith, domain ADLAB, workstation name kali, source network address 192.168.10.250." width="747" height="943" loading="lazy"></a><figcaption>the successful logon. it names the account, the domain, the logon type (3, a network logon) and gives away where it came from: workstation kali, 192.168.10.250.</figcaption></figure>
-<p>this is the pattern an analyst looks for: a burst of failed logons for one account, from one source, followed by a success from that same source. in a real company that's a compromised account, and the help desk's job would be to disable it and reset the password straight away. a lockout policy would have stopped this after a few guesses, which is why it was the first group policy i set up in <a href="#gpo">part 2</a>.</p>
+<h3>Attack 1: password guessing over remote desktop (ATT&amp;CK T1110.001)</h3>
+<p>From Kali, I made a short wordlist from the first 20 entries of rockyou.txt, a well-known leaked password list, and added tsmith's lab password after them, so the attack would be quick and end in a success. Then I pointed Crowbar at remote desktop on Target-PC.</p>
+<figure class="shot"><a href="kali-crowbar-rdp.png"><img src="kali-crowbar-rdp.png" alt="crowbar on kali running an rdp attack against 192.168.10.100 for user tsmith with passwords.txt, ending in rdp-success. the password is redacted." width="1116" height="136" loading="lazy"></a><figcaption>Crowbar found tsmith's password in about a second. I've blacked out the password, even though it's only a lab account.</figcaption></figure>
+<p>Then I switched sides. Searching Splunk for <code>index=endpoint tsmith</code> brought back 54 events, and breaking them down by event code tells the whole story:</p>
+<figure class="shot narrow"><a href="splunk-eventcodes.png"><img src="splunk-eventcodes.png" alt="splunk field summary for EventCode across the tsmith events: 4625 42 times, 4738 3, 4624 2, 4634 2, 4776 2, 4720 1, 4722 1, 4724 1." width="882" height="539" loading="lazy"></a><figcaption>42 failed logons (4625), then successful ones (4624). The 4720, 4722 and 4724 events are me creating and setting up the account earlier.</figcaption></figure>
+<figure class="shot narrow"><a href="splunk-4624-from-kali.png"><img src="splunk-4624-from-kali.png" alt="the full 4624 event: an account was successfully logged on to Target-PC.ADlab.local, logon type 3, account tsmith, domain ADLAB, workstation name kali, source network address 192.168.10.250." width="747" height="943" loading="lazy"></a><figcaption>The successful logon. It names the account, the domain, the logon type (3, a network logon) and gives away where it came from: workstation Kali, 192.168.10.250.</figcaption></figure>
+<p>This is the pattern an analyst looks for: a burst of failed logons for one account, from one source, followed by a success from that same source. In a real company that's a compromised account, and the help desk's job would be to disable it and reset the password straight away. A lockout policy would have stopped this after a few guesses, which is why it was the first Group Policy I set up in <a href="#gpo">part 2</a>.</p>
 
-<h3>attack 2: creating a local account (att&amp;ck t1136.001)</h3>
-<p>attackers often create their own account so they can get back in later. i used atomic red team to run the t1136.001 tests on Target-PC. one was rejected because its password didn't meet the password policy. the others created new local accounts, including one added to the administrators group and then deleted.</p>
-<figure class="shot"><a href="atomic-t1136-output.png"><img src="atomic-t1136-output.png" alt="powershell output from invoke-atomictest t1136.001: test 4 fails the password policy, test 5 creates T1136.001_PowerShell, test 8 creates a windows admin user, test 9 creates NewLocalUser, adds it to administrators and deletes it." width="1204" height="897" loading="lazy"></a><figcaption>atomic red team running the t1136.001 tests. the first was blocked by password policy, the rest worked.</figcaption></figure>
-<figure class="shot"><a href="splunk-newlocaluser.png"><img src="splunk-newlocaluser.png" alt="splunk search index=endpoint NewLocalUser returning 14 events from Target-PC: windows security events for the account and sysmon events showing lsass.exe changing the SAM registry key for NewLocalUser." width="1400" height="714" loading="lazy"></a><figcaption>searching for the new account in splunk: 14 events, from both the windows security log and sysmon.</figcaption></figure>
-<p>splunk picked it up from two angles: the windows security log recorded the account changes, and sysmon recorded lsass.exe writing the new account into the sam registry. so with this setup, i wasn't blind to an attacker quietly adding an account.</p>
+<h3>Attack 2: creating a local account (ATT&amp;CK T1136.001)</h3>
+<p>Attackers often create their own account so they can get back in later. I used Atomic Red Team to run the T1136.001 tests on Target-PC. One was rejected because its password didn't meet the password policy. The others created new local accounts, including one added to the administrators group and then deleted.</p>
+<figure class="shot"><a href="atomic-t1136-output.png"><img src="atomic-t1136-output.png" alt="powershell output from invoke-atomictest t1136.001: test 4 fails the password policy, test 5 creates T1136.001_PowerShell, test 8 creates a windows admin user, test 9 creates NewLocalUser, adds it to administrators and deletes it." width="1204" height="897" loading="lazy"></a><figcaption>Atomic Red Team running the T1136.001 tests. The first was blocked by password policy, the rest worked.</figcaption></figure>
+<figure class="shot"><a href="splunk-newlocaluser.png"><img src="splunk-newlocaluser.png" alt="splunk search index=endpoint NewLocalUser returning 14 events from Target-PC: windows security events for the account and sysmon events showing lsass.exe changing the SAM registry key for NewLocalUser." width="1400" height="714" loading="lazy"></a><figcaption>Searching for the new account in Splunk: 14 events, from both the Windows security log and Sysmon.</figcaption></figure>
+<p>Splunk picked it up from two angles: the Windows security log recorded the account changes, and Sysmon recorded lsass.exe writing the new account into the SAM registry. So with this setup, I wasn't blind to an attacker quietly adding an account.</p>
 
-<h3>attack 3: malicious powershell (att&amp;ck t1059.001)</h3>
-<p>the last set of tests imitate attackers using powershell to download and run tools. this time the attacks didn't get far: most tests failed with "access is denied", and microsoft defender popped up with "threats found".</p>
-<figure class="shot"><a href="atomic-t1059-defender.png"><img src="atomic-t1059-defender.png" alt="powershell running atomic t1059.001 tests, with most failing on access is denied, and a windows security notification saying microsoft defender antivirus found threats." width="1400" height="767" loading="lazy"></a><figcaption>microsoft defender stopping the t1059.001 tests. the defender exclusion i added only covered the atomic red team folder, so everything else was still protected.</figcaption></figure>
-<p>that's a good result to see from the defender's side. it's also a reminder that the earlier exclusion should stay as narrow as possible, and be removed once testing is done.</p>
+<h3>Attack 3: malicious PowerShell (ATT&amp;CK T1059.001)</h3>
+<p>The last set of tests imitate attackers using PowerShell to download and run tools. This time the attacks didn't get far: most tests failed with "access is denied", and Microsoft Defender popped up with "threats found".</p>
+<figure class="shot"><a href="atomic-t1059-defender.png"><img src="atomic-t1059-defender.png" alt="powershell running atomic t1059.001 tests, with most failing on access is denied, and a windows security notification saying microsoft defender antivirus found threats." width="1400" height="767" loading="lazy"></a><figcaption>Microsoft Defender stopping the T1059.001 tests. The Defender exclusion I added only covered the Atomic Red Team folder, so everything else was still protected.</figcaption></figure>
+<p>That's a good result to see from the defender's side. It's also a reminder that the earlier exclusion should stay as narrow as possible, and be removed once testing is done.</p>
 
-<h2 id="problems">07 · problems and fixes</h2>
-<p>this is the part i learned most from. none of these were in the video.</p>
+<h2 id="problems">07 · Problems and fixes</h2>
+<p>This is the part I learned most from. None of these were in the video.</p>
 <table>
-<thead><tr><th>problem</th><th>cause</th><th>fix</th></tr></thead>
+<thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead>
 <tbody>
-<tr><td>the tutorial is in virtualbox, i used vmware</td><td>different hypervisor, different networking and file sharing</td><td>translated each step: vmnet8 instead of a virtualbox nat network, vmware's own address layout, scp instead of shared folders</td></tr>
-<tr><td>ubuntu's installer couldn't reach its mirror ("temporary failure resolving")</td><td>i'd typed 8.8.8.8 in the gateway box, and vmware's nat gateway is .2, not .1 like virtualbox</td><td>gateway 192.168.10.2, dns 8.8.8.8, checked against the virtual network editor</td></tr>
-<tr><td>ubuntu's root volume was only ~48 gb of a 100 gb disk</td><td>ubuntu's guided lvm install only allocates about half the disk</td><td><code>lvextend -r -l +100%FREE</code> on the root volume, checked with <code>df -h</code></td></tr>
-<tr><td>Target-PC showed up in splunk under its old random name</td><td>i installed the forwarder before the rename had taken effect, and the forwarder records the hostname at install time</td><td>corrected the host name in the forwarder's <code>server.conf</code> and <code>inputs.conf</code> and restarted the forwarder service</td></tr>
-<tr><td>atomic red team installed with no tests, and reinstalling failed</td><td>powershell's execution policy was blocking a module it needs, and microsoft defender was deleting the test files</td><td>allowed scripts for that one powershell window only, added a defender exclusion for the atomic red team folder on the lab vm only, reinstalled</td></tr>
-<tr><td>windows 11 refused to install</td><td>windows 11 needs a tpm</td><td>added vmware's virtual tpm to the vm</td></tr>
-<tr><td>vmware's easy install wanted to choose the server edition and create its own account</td><td>easy install defaults</td><td>chose "install the os later" and picked desktop experience by hand, so i controlled how the domain controller was built</td></tr>
-<tr><td>the forwarder's command line wouldn't accept my login</td><td>the forwarder has its own admin account, separate from the splunk server's</td><td>edited the config files directly instead</td></tr>
+<tr><td>The tutorial is in VirtualBox, I used VMware</td><td>Different hypervisor, different networking and file sharing</td><td>Translated each step: VMnet8 instead of a VirtualBox NAT network, VMware's own address layout, scp instead of shared folders</td></tr>
+<tr><td>Ubuntu's installer couldn't reach its mirror ("temporary failure resolving")</td><td>I'd typed 8.8.8.8 in the gateway box, and VMware's NAT gateway is .2, not .1 like VirtualBox</td><td>Gateway 192.168.10.2, DNS 8.8.8.8, checked against the Virtual Network Editor</td></tr>
+<tr><td>Ubuntu's root volume was only ~48 GB of a 100 GB disk</td><td>Ubuntu's guided LVM install only allocates about half the disk</td><td><code>lvextend -r -l +100%FREE</code> on the root volume, checked with <code>df -h</code></td></tr>
+<tr><td>Target-PC showed up in Splunk under its old random name</td><td>I installed the forwarder before the rename had taken effect, and the forwarder records the hostname at install time</td><td>Corrected the host name in the forwarder's <code>server.conf</code> and <code>inputs.conf</code> and restarted the forwarder service</td></tr>
+<tr><td>Atomic Red Team installed with no tests, and reinstalling failed</td><td>PowerShell's execution policy was blocking a module it needs, and Microsoft Defender was deleting the test files</td><td>Allowed scripts for that one PowerShell window only, added a Defender exclusion for the Atomic Red Team folder on the lab VM only, reinstalled</td></tr>
+<tr><td>Windows 11 refused to install</td><td>Windows 11 needs a TPM</td><td>Added VMware's virtual TPM to the VM</td></tr>
+<tr><td>VMware's Easy Install wanted to choose the server edition and create its own account</td><td>Easy Install defaults</td><td>Chose "install the OS later" and picked Desktop Experience by hand, so I controlled how the domain controller was built</td></tr>
+<tr><td>The forwarder's command line wouldn't accept my login</td><td>The forwarder has its own admin account, separate from the Splunk server's</td><td>Edited the config files directly instead</td></tr>
 </tbody>
 </table>
-<figure class="shot"><a href="splunk-hosts-before-fix.png"><img src="splunk-hosts-before-fix.png" alt="splunk search index=endpoint | stats count by host showing three hosts: ADDC01, DESKTOP-CGUA728 and Target-PC." width="1400" height="231" loading="lazy"></a><figcaption>before the fix: the same pc showing up under two names, its old random one (DESKTOP-CGUA728) and Target-PC.</figcaption></figure>
-<p>the lessons i'll keep: rename and reboot a machine before installing agents on it. know the difference between a gateway and a dns server. check the disk after every linux install. and when security software blocks a tool, scope the exception as narrowly as possible instead of switching protection off.</p>
+<figure class="shot"><a href="splunk-hosts-before-fix.png"><img src="splunk-hosts-before-fix.png" alt="splunk search index=endpoint | stats count by host showing three hosts: ADDC01, DESKTOP-CGUA728 and Target-PC." width="1400" height="231" loading="lazy"></a><figcaption>Before the fix: the same PC showing up under two names, its old random one (DESKTOP-CGUA728) and Target-PC.</figcaption></figure>
+<p>The lessons I'll keep: rename and reboot a machine before installing agents on it. Know the difference between a gateway and a DNS server. Check the disk after every Linux install. And when security software blocks a tool, scope the exception as narrowly as possible instead of switching protection off.</p>
 
-<h2 id="next">08 · what i learned and what's next</h2>
+<h2 id="next">08 · What I learned and what's next</h2>
 <ul>
-<li>how a domain hangs together: the domain controller, dns, and a pc that trusts them.</li>
-<li>how logs get from a windows machine into a siem, and how to check each step when they don't.</li>
-<li>that a tutorial is a map, not a script. understanding why each step exists is what got me through the vmware differences.</li>
+<li>How a domain hangs together: the domain controller, DNS, and a PC that trusts them.</li>
+<li>How logs get from a Windows machine into a SIEM, and how to check each step when they don't.</li>
+<li>That a tutorial is a map, not a script. Understanding why each step exists is what got me through the VMware differences.</li>
 </ul>
-<p><strong>next in this lab:</strong> the help desk side (ous, groups, group policy and tickets) is now done, in <a href="#part2">part 2</a> below. still on the list for later:</p>
+<p><strong>Next in this lab:</strong> the help desk side (OUs, groups, Group Policy and tickets) is now done, in <a href="#part2">part 2</a> below. Still on the list for later:</p>
 <ul>
-<li>more dns: a reverse lookup zone, forwarders, and breaking and fixing a client's dns on purpose.</li>
-<li>kerberos versus ntlm logons, seen with <code>klist</code> and in the logs.</li>
-</ul>
-
-<h2 id="employer">09 · what this shows an employer</h2>
-<ul>
-<li>i can build a windows domain from scratch: a domain controller with dns, and a pc joined to it.</li>
-<li>i'm comfortable across windows server, windows 11 and linux in the same project.</li>
-<li>i troubleshoot methodically: when something broke, i found the cause (gateway, disk size, hostname, execution policy) instead of starting over.</li>
-<li>i understand the security side of what support staff do: what attacks look like in the logs, and why antivirus exceptions should be narrow.</li>
-<li>i'm honest about where i started: this followed a published tutorial, and the value is in what i adapted, broke and fixed along the way.</li>
+<li>More DNS: a reverse lookup zone, forwarders, and breaking and fixing a client's DNS on purpose.</li>
+<li>Kerberos versus NTLM logons, seen with <code>klist</code> and in the logs.</li>
 </ul>
 
-<h2 id="part2">10 · part 2: running it like a help desk</h2>
-<p>part 1 built the lab and watched attacks in splunk. but the jobs i'm applying for are it support and help desk, and that work is mostly the everyday side of active directory: accounts, groups, permissions, group policy and tickets. so for part 2 i kept the same machines and turned the domain into a small, realistic company, then ran it like a help desk.</p>
+<h2 id="employer">09 · What this shows an employer</h2>
 <ul>
-<li>a proper ou structure, with users, computers, groups and leavers each in their own place.</li>
-<li>groups built the way microsoft recommends (agdlp), so permissions are never given to a person directly.</li>
-<li>file shares for sales, hr and the whole company, locked down with share and ntfs permissions.</li>
-<li>group policy for passwords and lockout, a screen lock, auditing and a mapped drive, each one proven on the machine it applies to.</li>
-<li>ten help desk tickets in a ticket log, worked by priority, fixed in the gui and in powershell, and checked in splunk where the fix left a trail.</li>
+<li>I can build a Windows domain from scratch: a domain controller with DNS, and a PC joined to it.</li>
+<li>I'm comfortable across Windows Server, Windows 11 and Linux in the same project.</li>
+<li>I troubleshoot methodically: when something broke, I found the cause (gateway, disk size, hostname, execution policy) instead of starting over.</li>
+<li>I understand the security side of what support staff do: what attacks look like in the logs, and why antivirus exceptions should be narrow.</li>
+<li>I'm honest about where I started: this followed a published tutorial, and the value is in what I adapted, broke and fixed along the way.</li>
+</ul>
+
+<h2 id="part2">10 · Part 2: running it like a help desk</h2>
+<p>Part 1 built the lab and watched attacks in Splunk. But the jobs I'm applying for are IT support and help desk, and that work is mostly the everyday side of Active Directory: accounts, groups, permissions, Group Policy and tickets. So for part 2 I kept the same machines and turned the domain into a small, realistic company, then ran it like a help desk.</p>
+<ul>
+<li>A proper OU structure, with users, computers, groups and leavers each in their own place.</li>
+<li>Groups built the way Microsoft recommends (AGDLP), so permissions are never given to a person directly.</li>
+<li>File shares for sales, HR and the whole company, locked down with share and NTFS permissions.</li>
+<li>Group Policy for passwords and lockout, a screen lock, auditing and a mapped drive, each one proven on the machine it applies to.</li>
+<li>Ten help desk tickets in a ticket log, worked by priority, fixed in the GUI and in PowerShell, and checked in Splunk where the fix left a trail.</li>
 </ul>
 <div class="stats" role="list">
-  <div class="stat" role="listitem"><b>10</b><span>help desk tickets logged and worked by priority</span></div>
-  <div class="stat" role="listitem"><b>4</b><span>group policies, each proven where it applies</span></div>
-  <div class="stat" role="listitem"><b>3</b><span>file shares, access given to groups only</span></div>
-  <div class="stat good" role="listitem"><b>1</b><span>ordinary user with domain admin rights, found and fixed</span></div>
+  <div class="stat" role="listitem"><b>10</b><span>Help desk tickets logged and worked by priority</span></div>
+  <div class="stat" role="listitem"><b>4</b><span>Group policies, each proven where it applies</span></div>
+  <div class="stat" role="listitem"><b>3</b><span>File shares, access given to groups only</span></div>
+  <div class="stat good" role="listitem"><b>1</b><span>Ordinary user with domain admin rights, found and fixed</span></div>
 </div>
 
-<h3>where part 1 left things</h3>
-<p>before changing anything, i checked what was already there with <code>Get-ADOrganizationalUnit</code>, <code>Get-ADUser</code> and <code>Get-ADComputer</code>. two ous (IT and HR) sat straight under the domain, there were two users, and Target-PC was still in the default Computers container, which can't have group policy linked to it.</p>
-<p>the more important finding: <code>jsmith</code>, an ordinary it user from part 1, was a member of the built-in Administrators group on the domain controller. that's effectively full control of the whole domain. i removed it, and moved my own admin work to a separate admin account (<code>bmcdonald.adm</code>) so my everyday account and my admin account aren't the same thing.</p>
-<figure class="shot"><a href="p2-jsmith-member-of.png"><img src="p2-jsmith-member-of.png" alt="two copies of jenny smith's member of tab side by side. before: administrators (builtin), domain users, GG-AllStaff, GG-IT. after: domain users, GG-AllStaff, GG-IT." width="834" height="555" loading="lazy"></a><figcaption>jsmith before and after. a standard user had no reason to be in Administrators, so it went.</figcaption></figure>
+<h3>Where part 1 left things</h3>
+<p>Before changing anything, I checked what was already there with <code>Get-ADOrganizationalUnit</code>, <code>Get-ADUser</code> and <code>Get-ADComputer</code>. Two OUs (IT and HR) sat straight under the domain, there were two users, and Target-PC was still in the default Computers container, which can't have Group Policy linked to it.</p>
+<p>The more important finding: <code>jsmith</code>, an ordinary IT user from part 1, was a member of the built-in Administrators group on the domain controller. That's effectively full control of the whole domain. I removed it, and moved my own admin work to a separate admin account (<code>bmcdonald.adm</code>) so my everyday account and my admin account aren't the same thing.</p>
+<figure class="shot"><a href="p2-jsmith-member-of.png"><img src="p2-jsmith-member-of.png" alt="two copies of jenny smith's member of tab side by side. before: administrators (builtin), domain users, GG-AllStaff, GG-IT. after: domain users, GG-AllStaff, GG-IT." width="834" height="555" loading="lazy"></a><figcaption>jsmith before and after. A standard user had no reason to be in Administrators, so it went.</figcaption></figure>
 
-<h2 id="structure">11 · structure: ous, groups and shares</h2>
-<p>everything for the company now lives under one ou, <code>ADLab</code>, so it's separate from the built-in containers:</p>
+<h2 id="structure">11 · Structure: OUs, groups and shares</h2>
+<p>Everything for the company now lives under one OU, <code>ADLab</code>, so it's separate from the built-in containers:</p>
 <pre><code>ADlab.local
 └── ADLab
     ├── Users            (IT, HR, Sales)
@@ -201,129 +201,129 @@
     ├── Groups
     ├── Service Accounts
     └── Disabled Users   (leavers)</code></pre>
-<p>ous are for organising things and linking group policy. groups are for giving access. i kept those two jobs separate.</p>
-<figure class="shot narrow"><a href="p2-ou-tree.png"><img src="p2-ou-tree.png" alt="active directory users and computers showing the ADLab ou with disabled users, groups, service accounts, users (hr, it, sales) and workstations, and the groups ou holding DL-Share and GG groups." width="474" height="570" loading="lazy"></a><figcaption>the new ou tree, with the groups ou open.</figcaption></figure>
-<p>nine staff accounts across it, hr and sales, made up for the lab: Jenny Smith, Amy Clarke (also on the help desk) and Liam Brooks in it; Terry Smith, Priya Shah and Daniel Hughes in hr; Sarah Jones, Tom Walker and, later, a new starter called Emma Patel in sales.</p>
+<p>OUs are for organising things and linking Group Policy. Groups are for giving access. I kept those two jobs separate.</p>
+<figure class="shot narrow"><a href="p2-ou-tree.png"><img src="p2-ou-tree.png" alt="active directory users and computers showing the ADLab ou with disabled users, groups, service accounts, users (hr, it, sales) and workstations, and the groups ou holding DL-Share and GG groups." width="474" height="570" loading="lazy"></a><figcaption>The new OU tree, with the groups OU open.</figcaption></figure>
+<p>Nine staff accounts across it, HR and sales, made up for the lab: Jenny Smith, Amy Clarke (also on the help desk) and Liam Brooks in IT; Terry Smith, Priya Shah and Daniel Hughes in HR; Sarah Jones, Tom Walker and, later, a new starter called Emma Patel in sales.</p>
 
-<h3>agdlp, in one sentence</h3>
-<p>people go into <strong>global</strong> groups by role (GG-Sales, GG-HR, GG-IT, GG-HelpDesk, GG-AllStaff), those go into <strong>domain local</strong> groups that each mean one permission (DL-Share-Sales-Modify, DL-Share-HR-Modify, DL-Share-Company-Read), and only the domain local groups are ever put on a folder.</p>
-<figure class="shot narrow"><a href="p2-agdlp-members.png"><img src="p2-agdlp-members.png" alt="DL-Share-Sales-Modify properties, members tab: the only member is GG-Sales." width="398" height="476" loading="lazy"></a><figcaption>the whole idea in one picture: the permission group contains the sales role group, not people.</figcaption></figure>
-<p>the payoff shows up in the tickets: a new starter or someone changing department is a group change, never a permissions change on a folder.</p>
+<h3>AGDLP, in one sentence</h3>
+<p>People go into <strong>global</strong> groups by role (GG-Sales, GG-HR, GG-IT, GG-HelpDesk, GG-AllStaff), those go into <strong>domain local</strong> groups that each mean one permission (DL-Share-Sales-Modify, DL-Share-HR-Modify, DL-Share-Company-Read), and only the domain local groups are ever put on a folder.</p>
+<figure class="shot narrow"><a href="p2-agdlp-members.png"><img src="p2-agdlp-members.png" alt="DL-Share-Sales-Modify properties, members tab: the only member is GG-Sales." width="398" height="476" loading="lazy"></a><figcaption>The whole idea in one picture: the permission group contains the sales role group, not people.</figcaption></figure>
+<p>The payoff shows up in the tickets: a new starter or someone changing department is a group change, never a permissions change on a folder.</p>
 
-<h3>file shares</h3>
-<p>three shares on ADDC01 under <code>C:\Shares</code>: Sales and HR (change for their own domain local group) and Company (read for everyone). on the ntfs side i turned off inheritance on <code>C:\Shares</code>, removed the two default <code>Users</code> entries, kept SYSTEM, Administrators and CREATOR OWNER, then gave each subfolder only its own domain local group.</p>
-<figure class="shot narrow"><a href="p2-sales-ntfs.png"><img src="p2-sales-ntfs.png" alt="sales folder security tab: creator owner, system, DL-Share-Sales-Modify and administrators. no users entry." width="360" height="475" loading="lazy"></a><figcaption>the sales folder after: no general "users" entry, just the sales permission group and the admins.</figcaption></figure>
-<figure class="shot"><a href="p2-smb-share-access.png"><img src="p2-smb-share-access.png" alt="Get-SmbShareAccess Sales, HR, Company: HR allows DL-Share-HR-Modify change, Company allows DL-Share-Company-Read read, Sales allows DL-Share-Sales-Modify change." width="703" height="161" loading="lazy"></a><figcaption>the share permissions, checked in powershell rather than trusted from memory.</figcaption></figure>
+<h3>File shares</h3>
+<p>Three shares on ADDC01 under <code>C:\Shares</code>: Sales and HR (change for their own domain local group) and Company (read for everyone). On the NTFS side I turned off inheritance on <code>C:\Shares</code>, removed the two default <code>Users</code> entries, kept SYSTEM, Administrators and CREATOR OWNER, then gave each subfolder only its own domain local group.</p>
+<figure class="shot narrow"><a href="p2-sales-ntfs.png"><img src="p2-sales-ntfs.png" alt="sales folder security tab: creator owner, system, DL-Share-Sales-Modify and administrators. no users entry." width="360" height="475" loading="lazy"></a><figcaption>The sales folder after: no general "users" entry, just the sales permission group and the admins.</figcaption></figure>
+<figure class="shot"><a href="p2-smb-share-access.png"><img src="p2-smb-share-access.png" alt="Get-SmbShareAccess Sales, HR, Company: HR allows DL-Share-HR-Modify change, Company allows DL-Share-Company-Read read, Sales allows DL-Share-Sales-Modify change." width="703" height="161" loading="lazy"></a><figcaption>The share permissions, checked in PowerShell rather than trusted from memory.</figcaption></figure>
 
-<h2 id="gpo">12 · group policy</h2>
+<h2 id="gpo">12 · Group Policy</h2>
 <table>
-<thead><tr><th>gpo</th><th>linked to</th><th>what it does</th><th>how i proved it</th></tr></thead>
+<thead><tr><th>GPO</th><th>Linked to</th><th>What it does</th><th>How I proved it</th></tr></thead>
 <tbody>
-<tr><td>Default Domain Policy</td><td>the domain</td><td>passwords: at least 12 characters, complexity on, 90-day maximum age, last 10 remembered. lockout: 5 bad attempts, locked for 15 minutes, counter resets after 15</td><td><code>Get-ADDefaultDomainPasswordPolicy</code></td></tr>
-<tr><td>SEC - Screen Lock 10 mins</td><td>ADLab\Workstations</td><td>locks the pc after 600 seconds idle</td><td><code>gpresult</code> on Target-PC, and the registry value <code>InactivityTimeoutSecs = 0x258</code> (600)</td></tr>
-<tr><td>SEC - Audit Policy</td><td>the domain</td><td>advanced auditing for logons, lockouts, credential checks, kerberos, user and security group changes, and special logons</td><td><code>auditpol /get</code> and a <code>gpresult /h</code> report</td></tr>
-<tr><td>USR - Sales S Drive</td><td>ADLab\Users\Sales</td><td>maps <code>\\ADDC01\Sales</code> to S: for sales staff</td><td>ticket 004</td></tr>
+<tr><td>Default Domain Policy</td><td>The domain</td><td>Passwords: at least 12 characters, complexity on, 90-day maximum age, last 10 remembered. Lockout: 5 bad attempts, locked for 15 minutes, counter resets after 15</td><td><code>Get-ADDefaultDomainPasswordPolicy</code></td></tr>
+<tr><td>SEC - Screen Lock 10 mins</td><td>ADLab\Workstations</td><td>Locks the PC after 600 seconds idle</td><td><code>gpresult</code> on Target-PC, and the registry value <code>InactivityTimeoutSecs = 0x258</code> (600)</td></tr>
+<tr><td>SEC - Audit Policy</td><td>The domain</td><td>Advanced auditing for logons, lockouts, credential checks, Kerberos, user and security group changes, and special logons</td><td><code>auditpol /get</code> and a <code>gpresult /h</code> report</td></tr>
+<tr><td>USR - Sales S Drive</td><td>ADLab\Users\Sales</td><td>Maps <code>\\ADDC01\Sales</code> to S: for sales staff</td><td>Ticket 004</td></tr>
 </tbody>
 </table>
-<figure class="shot narrow"><a href="p2-gpmc-links.png"><img src="p2-gpmc-links.png" alt="group policy management: Default Domain Policy and SEC - Audit Policy linked at ADlab.local, SEC - Screen Lock 10 mins linked to the workstations ou." width="375" height="379" loading="lazy"></a><figcaption>where each policy is linked. the screen lock only sits on the workstations ou.</figcaption></figure>
-<figure class="shot"><a href="p2-password-policy.png"><img src="p2-password-policy.png" alt="Get-ADDefaultDomainPasswordPolicy output: complexity enabled true, lockout duration 15 minutes, observation window 15 minutes, threshold 5, max password age 90 days, min password length 12, password history count 10, reversible encryption false." width="633" height="330" loading="lazy"></a><figcaption>the password and lockout policy as the domain actually sees it.</figcaption></figure>
+<figure class="shot narrow"><a href="p2-gpmc-links.png"><img src="p2-gpmc-links.png" alt="group policy management: Default Domain Policy and SEC - Audit Policy linked at ADlab.local, SEC - Screen Lock 10 mins linked to the workstations ou." width="375" height="379" loading="lazy"></a><figcaption>Where each policy is linked. The screen lock only sits on the workstations OU.</figcaption></figure>
+<figure class="shot"><a href="p2-password-policy.png"><img src="p2-password-policy.png" alt="Get-ADDefaultDomainPasswordPolicy output: complexity enabled true, lockout duration 15 minutes, observation window 15 minutes, threshold 5, max password age 90 days, min password length 12, password history count 10, reversible encryption false." width="633" height="330" loading="lazy"></a><figcaption>The password and lockout policy as the domain actually sees it.</figcaption></figure>
 <figure class="shot"><a href="p2-gpresult-target-pc.png"><img src="p2-gpresult-target-pc.png" alt="gpresult on Target-PC listing applied group policy objects SEC - Screen Lock 10 mins and Default Domain Policy, then the registry value InactivityTimeoutSecs REG_DWORD 0x258." width="630" height="485" loading="lazy"></a><figcaption>gpresult on Target-PC shows the screen lock applied, and the registry confirms 0x258, which is 600 seconds.</figcaption></figure>
-<p><strong>only applies where it's linked:</strong> when i first ran <code>gpresult</code> on the domain controller, the screen lock wasn't there and i thought it had failed. it hadn't. the domain controller lives in the Domain Controllers ou, not Workstations, so the policy was never meant to reach it. on Target-PC it applied straight away. that's the single most useful thing i learned about group policy.</p>
-<figure class="shot"><a href="p2-auditpol.png"><img src="p2-auditpol.png" alt="auditpol /get output for logon/logoff and account management: logon success and failure, account lockout success and failure, special logon success, security group management success, user account management success and failure, computer account management no auditing." width="826" height="494" loading="lazy"></a><figcaption>the audit policy in force. note computer account management says "no auditing": that comes back to bite in ticket 009.</figcaption></figure>
+<p><strong>Only applies where it's linked:</strong> when I first ran <code>gpresult</code> on the domain controller, the screen lock wasn't there and I thought it had failed. It hadn't. The domain controller lives in the Domain Controllers OU, not Workstations, so the policy was never meant to reach it. On Target-PC it applied straight away. That's the single most useful thing I learned about Group Policy.</p>
+<figure class="shot"><a href="p2-auditpol.png"><img src="p2-auditpol.png" alt="auditpol /get output for logon/logoff and account management: logon success and failure, account lockout success and failure, special logon success, security group management success, user account management success and failure, computer account management no auditing." width="826" height="494" loading="lazy"></a><figcaption>The audit policy in force. Note computer account management says "no auditing": that comes back to bite in ticket 009.</figcaption></figure>
 
-<h2 id="tickets">13 · the ticket log</h2>
-<p>i logged every job in a ticket log before touching anything: ticket number, dates, priority, category, user, the problem in the user's words, the cause, what i did, how i confirmed it, and any event id it left. i worked them by priority, high first, with one dependency: ticket 005 needed ticket 004's drive mapping to exist first. a ticket went to resolved when the fix was in, and closed when it was confirmed with the user.</p>
-<p>this is the log, with my wording tidied up a little:</p>
+<h2 id="tickets">13 · The ticket log</h2>
+<p>I logged every job in a ticket log before touching anything: ticket number, dates, priority, category, user, the problem in the user's words, the cause, what I did, how I confirmed it, and any event ID it left. I worked them by priority, high first, with one dependency: ticket 005 needed ticket 004's drive mapping to exist first. A ticket went to resolved when the fix was in, and closed when it was confirmed with the user.</p>
+<p>This is the log, with my wording tidied up a little:</p>
 <div class="table-scroll">
 <table class="tickets">
-<thead><tr><th>ticket</th><th>priority</th><th>problem</th><th>what i did</th><th>how i confirmed it</th><th>status</th></tr></thead>
+<thead><tr><th>Ticket</th><th>Priority</th><th>Problem</th><th>What I did</th><th>How I confirmed it</th><th>Status</th></tr></thead>
 <tbody>
-<tr><td>001</td><td>medium</td><td><strong>password reset</strong> · sjones<br>"i've forgotten my password"</td><td>reset the password on ADDC01 with "user must change password at next logon" ticked. in real life i'd verify who's asking first</td><td>sjones signed in and was made to choose her own new password (event 4724)</td><td>closed</td></tr>
-<tr><td>002</td><td>high</td><td><strong>account lockout</strong> · twalker<br>"i'm locked out"</td><td>5 failed logons on Target-PC hit the lockout policy. checked with twalker that the attempts were his, not someone else's, then unlocked the account and reset his password</td><td>twalker could sign in again. 4625 for the failed logons, 4740 lockout, 4767 unlock</td><td>closed</td></tr>
-<tr><td>003</td><td>medium</td><td><strong>new starter</strong> · epatel<br>"emma patel starts monday in sales"</td><td>created her account in the sales ou and added GG-Sales and GG-AllStaff</td><td>she could sign in and see the right drives. 4720 (account created), 4728 (added to group)</td><td>closed</td></tr>
-<tr><td>004</td><td>low</td><td><strong>drive mapping</strong> · sjones<br>"can you map the sales drive for me?"</td><td>created a user gpo, USR - Sales S Drive, linked to the sales ou. access itself still comes from GG-Sales → DL-Share-Sales-Modify</td><td>S: appears for sales users and not for anyone else</td><td>closed</td></tr>
-<tr><td>005</td><td>medium</td><td><strong>department move</strong> · pshah<br>"i've moved from hr to sales and can't get to the S: drive"</td><td>she was still in the hr ou and GG-HR. moved her to the sales ou, added GG-Sales and removed GG-HR</td><td>S: works, and hr files are no longer open to her</td><td>closed</td></tr>
-<tr><td>006</td><td>high</td><td><strong>leaver</strong> · dhughes<br>"left today"</td><td>disabled the account, reset the password, removed group memberships, added a description and moved it to Disabled Users. not deleted, so the audit trail stays</td><td>signing in is refused, and splunk shows the disable (4725)</td><td>closed</td></tr>
-<tr><td>007</td><td>low</td><td><strong>access review</strong> · hr manager<br>"who has access to the hr drive?"</td><td>checked who's in the hr permission group in the gui and with powershell, and that a sales user can't see the share</td><td>only tsmith (hr) has access, as expected</td><td>closed</td></tr>
-<tr><td>008</td><td>medium</td><td><strong>delegation</strong> · aclarke<br>"give the help desk just enough rights"</td><td>delegated password resets and account unlocks on the users ou to GG-HelpDesk, and nothing else</td><td>signed in as aclarke: unlocking works, creating a user is access denied</td><td>closed</td></tr>
-<tr><td>009</td><td>high</td><td><strong>trust relationship</strong> · Target-PC<br>"my pc says the trust relationship has failed"</td><td><code>Test-ComputerSecureChannel</code> returned False. repaired it with <code>-Repair</code> and my admin account</td><td>returned True, and a domain user (aclarke) could sign in</td><td>closed</td></tr>
-<tr><td>010</td><td>low</td><td><strong>housekeeping</strong> · all users<br>"which accounts haven't been used in 30 days, and which are disabled?"</td><td>ran inactive and disabled account reports</td><td>3 unused accounts, all explained. Liam Brooks flagged for his manager to review</td><td>closed</td></tr>
+<tr><td>001</td><td>Medium</td><td><strong>Password reset</strong> · sjones<br>"I've forgotten my password"</td><td>Reset the password on ADDC01 with "user must change password at next logon" ticked. In real life I'd verify who's asking first</td><td>sjones signed in and was made to choose her own new password (event 4724)</td><td>Closed</td></tr>
+<tr><td>002</td><td>High</td><td><strong>Account lockout</strong> · twalker<br>"I'm locked out"</td><td>5 failed logons on Target-PC hit the lockout policy. Checked with twalker that the attempts were his, not someone else's, then unlocked the account and reset his password</td><td>twalker could sign in again. 4625 for the failed logons, 4740 lockout, 4767 unlock</td><td>Closed</td></tr>
+<tr><td>003</td><td>Medium</td><td><strong>New starter</strong> · epatel<br>"Emma Patel starts Monday in sales"</td><td>Created her account in the sales OU and added GG-Sales and GG-AllStaff</td><td>She could sign in and see the right drives. 4720 (account created), 4728 (added to group)</td><td>Closed</td></tr>
+<tr><td>004</td><td>Low</td><td><strong>Drive mapping</strong> · sjones<br>"Can you map the sales drive for me?"</td><td>Created a user GPO, USR - Sales S Drive, linked to the sales OU. Access itself still comes from GG-Sales → DL-Share-Sales-Modify</td><td>S: appears for sales users and not for anyone else</td><td>Closed</td></tr>
+<tr><td>005</td><td>Medium</td><td><strong>Department move</strong> · pshah<br>"I've moved from HR to sales and can't get to the S: drive"</td><td>She was still in the HR OU and GG-HR. Moved her to the sales OU, added GG-Sales and removed GG-HR</td><td>S: works, and HR files are no longer open to her</td><td>Closed</td></tr>
+<tr><td>006</td><td>High</td><td><strong>Leaver</strong> · dhughes<br>"Left today"</td><td>Disabled the account, reset the password, removed group memberships, added a description and moved it to Disabled Users. Not deleted, so the audit trail stays</td><td>Signing in is refused, and Splunk shows the disable (4725)</td><td>Closed</td></tr>
+<tr><td>007</td><td>Low</td><td><strong>Access review</strong> · HR manager<br>"Who has access to the HR drive?"</td><td>Checked who's in the HR permission group in the GUI and with PowerShell, and that a sales user can't see the share</td><td>Only tsmith (HR) has access, as expected</td><td>Closed</td></tr>
+<tr><td>008</td><td>Medium</td><td><strong>Delegation</strong> · aclarke<br>"Give the help desk just enough rights"</td><td>Delegated password resets and account unlocks on the users OU to GG-HelpDesk, and nothing else</td><td>Signed in as aclarke: unlocking works, creating a user is access denied</td><td>Closed</td></tr>
+<tr><td>009</td><td>High</td><td><strong>Trust relationship</strong> · Target-PC<br>"My PC says the trust relationship has failed"</td><td><code>Test-ComputerSecureChannel</code> returned False. Repaired it with <code>-Repair</code> and my admin account</td><td>Returned True, and a domain user (aclarke) could sign in</td><td>Closed</td></tr>
+<tr><td>010</td><td>Low</td><td><strong>Housekeeping</strong> · All users<br>"Which accounts haven't been used in 30 days, and which are disabled?"</td><td>Ran inactive and disabled account reports</td><td>3 unused accounts, all explained. Liam Brooks flagged for his manager to review</td><td>Closed</td></tr>
 </tbody>
 </table>
 </div>
 
-<h2 id="three">14 · three tickets in full</h2>
+<h2 id="three">14 · Three tickets in full</h2>
 
-<h3>ticket 006: a leaver</h3>
-<p>an account that's still active after someone leaves is a real risk: it still has its group access and its password still works. deleting it straight away isn't the answer either, because that throws away the history of what it did. so i followed a leaver checklist:</p>
+<h3>Ticket 006: a leaver</h3>
+<p>An account that's still active after someone leaves is a real risk: it still has its group access and its password still works. Deleting it straight away isn't the answer either, because that throws away the history of what it did. So I followed a leaver checklist:</p>
 <ol>
-<li>disable the account.</li>
-<li>reset the password, so even a re-enabled account doesn't open with the old one.</li>
-<li>remove its group memberships (it was in GG-HR and GG-AllStaff).</li>
-<li>set the description to the leaving date and ticket number.</li>
-<li>move it to the Disabled Users ou.</li>
+<li>Disable the account.</li>
+<li>Reset the password, so even a re-enabled account doesn't open with the old one.</li>
+<li>Remove its group memberships (it was in GG-HR and GG-AllStaff).</li>
+<li>Set the description to the leaving date and ticket number.</li>
+<li>Move it to the Disabled Users OU.</li>
 </ol>
-<figure class="shot"><a href="tkt006-disabled-users.png"><img src="tkt006-disabled-users.png" alt="the disabled users ou containing daniel hughes, with the description starting leaver 10/12/26, ticket." width="629" height="102" loading="lazy"></a><figcaption>the account parked in Disabled Users, with the reason written on it.</figcaption></figure>
-<figure class="shot narrow"><a href="tkt006-disabled-logon.png"><img src="tkt006-disabled-logon.png" alt="windows 11 sign-in screen: your account has been disabled. please see your system administrator." width="513" height="507" loading="lazy"></a><figcaption>trying to sign in as the leaver afterwards.</figcaption></figure>
-<p>then i checked the trail in splunk. i wrote a search that pulls the account-management event codes for dhughes and labels each one, so the result reads like an audit log:</p>
-<figure class="shot"><a href="tkt006-splunk-trail.png"><img src="tkt006-splunk-trail.png" alt="splunk search for dhughes across account management event codes, with an eval labelling each code, showing six events on ADDC01: 4725 account disabled, 4738 account changed, 4724 password reset by admin, and further 4738 account changes." width="1718" height="565" loading="lazy"></a><figcaption>the leaver's audit trail in splunk: disabled (4725), password reset by an admin (4724), and the account changes (4738), all on the domain controller.</figcaption></figure>
+<figure class="shot"><a href="tkt006-disabled-users.png"><img src="tkt006-disabled-users.png" alt="the disabled users ou containing daniel hughes, with the description starting leaver 10/12/26, ticket." width="629" height="102" loading="lazy"></a><figcaption>The account parked in Disabled Users, with the reason written on it.</figcaption></figure>
+<figure class="shot narrow"><a href="tkt006-disabled-logon.png"><img src="tkt006-disabled-logon.png" alt="windows 11 sign-in screen: your account has been disabled. please see your system administrator." width="513" height="507" loading="lazy"></a><figcaption>Trying to sign in as the leaver afterwards.</figcaption></figure>
+<p>Then I checked the trail in Splunk. I wrote a search that pulls the account-management event codes for dhughes and labels each one, so the result reads like an audit log:</p>
+<figure class="shot"><a href="tkt006-splunk-trail.png"><img src="tkt006-splunk-trail.png" alt="splunk search for dhughes across account management event codes, with an eval labelling each code, showing six events on ADDC01: 4725 account disabled, 4738 account changed, 4724 password reset by admin, and further 4738 account changes." width="1718" height="565" loading="lazy"></a><figcaption>The leaver's audit trail in Splunk: disabled (4725), password reset by an admin (4724), and the account changes (4738), all on the domain controller.</figcaption></figure>
 
-<h3>ticket 008: the help desk shouldn't be domain admin</h3>
-<p>the help desk needs to reset passwords and unlock accounts all day. the lazy fix is to make them domain admins. that would mean one phished help desk account could take over the entire domain, so instead i used the delegation of control wizard on the users ou to give GG-HelpDesk exactly two things: resetting passwords, and a custom task for unlocking accounts.</p>
-<figure class="shot narrow"><a href="tkt008-delegation-wizard.png"><img src="tkt008-delegation-wizard.png" alt="delegation of control wizard, tasks to delegate: only reset user passwords and force password change at next logon is ticked." width="495" height="392" loading="lazy"></a><figcaption>delegating the one common task the help desk needs. unlocking was added as a custom task after this.</figcaption></figure>
-<p>to test it properly i added the active directory tools to Target-PC (rsat), signed in as aclarke, who's in GG-HelpDesk, and tried both something she should be able to do and something she shouldn't:</p>
-<figure class="shot"><a href="tkt008-unlock-ok-create-denied.png"><img src="tkt008-unlock-ok-create-denied.png" alt="powershell as aclarke: Unlock-ADAccount twalker succeeds with no error. New-ADUser Test Should Fail in the sales ou fails with access is denied, UnauthorizedAccessException." width="1116" height="210" loading="lazy"></a><figcaption>unlocking twalker works. creating a user is access denied. that's least privilege doing its job.</figcaption></figure>
+<h3>Ticket 008: the help desk shouldn't be domain admin</h3>
+<p>The help desk needs to reset passwords and unlock accounts all day. The lazy fix is to make them domain admins. That would mean one phished help desk account could take over the entire domain, so instead I used the Delegation of Control Wizard on the users OU to give GG-HelpDesk exactly two things: resetting passwords, and a custom task for unlocking accounts.</p>
+<figure class="shot narrow"><a href="tkt008-delegation-wizard.png"><img src="tkt008-delegation-wizard.png" alt="delegation of control wizard, tasks to delegate: only reset user passwords and force password change at next logon is ticked." width="495" height="392" loading="lazy"></a><figcaption>Delegating the one common task the help desk needs. Unlocking was added as a custom task after this.</figcaption></figure>
+<p>To test it properly I added the Active Directory tools to Target-PC (RSAT), signed in as aclarke, who's in GG-HelpDesk, and tried both something she should be able to do and something she shouldn't:</p>
+<figure class="shot"><a href="tkt008-unlock-ok-create-denied.png"><img src="tkt008-unlock-ok-create-denied.png" alt="powershell as aclarke: Unlock-ADAccount twalker succeeds with no error. New-ADUser Test Should Fail in the sales ou fails with access is denied, UnauthorizedAccessException." width="1116" height="210" loading="lazy"></a><figcaption>Unlocking twalker works. Creating a user is access denied. That's least privilege doing its job.</figcaption></figure>
 
-<h3>ticket 009: trust relationship failed (with a twist)</h3>
-<p>"the trust relationship between this workstation and the primary domain failed" is a classic help desk call. it happens when the pc's computer account password stops matching what the domain controller has, for example after restoring an old snapshot.</p>
-<p>my first attempt at a fix did nothing, because <code>Test-ComputerSecureChannel</code> returned True: the trust wasn't actually broken yet. lesson one: check the problem exists before fixing it. so i broke it properly, by resetting Target-PC's computer account in active directory users and computers, and got the real error at the sign-in screen.</p>
-<figure class="shot narrow"><a href="tkt009-trust-failed.png"><img src="tkt009-trust-failed.png" alt="windows 11 sign-in screen: the trust relationship between this workstation and the primary domain failed." width="565" height="551" loading="lazy"></a><figcaption>the real symptom, after resetting the computer account.</figcaption></figure>
-<p>then the twist. the repair failed with "the user name or password is incorrect", using my admin account. the error was pointing at the credentials, not the trust, and it was right: <code>bmcdonald.adm</code> had been <strong>disabled</strong>. i still don't know why (a splunk search for event 4725 on that account should tell me when and who, and that's on my list). i reset its password, re-enabled it, and the repair worked first time.</p>
-<figure class="shot"><a href="tkt009-repair.png"><img src="tkt009-repair.png" alt="powershell on Target-PC: Test-ComputerSecureChannel returns False. Test-ComputerSecureChannel -Repair -Credential ADLAB\bmcdonald.adm returns True. whoami returns adlab\aclarke." width="766" height="132" loading="lazy"></a><figcaption>broken (False), repaired (True), and a domain user signed in on the pc again.</figcaption></figure>
-<p>one more thing this ticket showed me: resetting the computer account left nothing in splunk. the auditpol output above explains why: computer account management wasn't being audited. a detection can only ever be as good as the audit policy feeding it, so that's going into SEC - Audit Policy.</p>
+<h3>Ticket 009: trust relationship failed (with a twist)</h3>
+<p>"The trust relationship between this workstation and the primary domain failed" is a classic help desk call. It happens when the PC's computer account password stops matching what the domain controller has, for example after restoring an old snapshot.</p>
+<p>My first attempt at a fix did nothing, because <code>Test-ComputerSecureChannel</code> returned True: the trust wasn't actually broken yet. Lesson one: check the problem exists before fixing it. So I broke it properly, by resetting Target-PC's computer account in Active Directory Users and Computers, and got the real error at the sign-in screen.</p>
+<figure class="shot narrow"><a href="tkt009-trust-failed.png"><img src="tkt009-trust-failed.png" alt="windows 11 sign-in screen: the trust relationship between this workstation and the primary domain failed." width="565" height="551" loading="lazy"></a><figcaption>The real symptom, after resetting the computer account.</figcaption></figure>
+<p>Then the twist. The repair failed with "the user name or password is incorrect", using my admin account. The error was pointing at the credentials, not the trust, and it was right: <code>bmcdonald.adm</code> had been <strong>disabled</strong>. I still don't know why (a Splunk search for event 4725 on that account should tell me when and who, and that's on my list). I reset its password, re-enabled it, and the repair worked first time.</p>
+<figure class="shot"><a href="tkt009-repair.png"><img src="tkt009-repair.png" alt="powershell on Target-PC: Test-ComputerSecureChannel returns False. Test-ComputerSecureChannel -Repair -Credential ADLAB\bmcdonald.adm returns True. whoami returns adlab\aclarke." width="766" height="132" loading="lazy"></a><figcaption>Broken (False), repaired (True), and a domain user signed in on the PC again.</figcaption></figure>
+<p>One more thing this ticket showed me: resetting the computer account left nothing in Splunk. The auditpol output above explains why: computer account management wasn't being audited. A detection can only ever be as good as the audit policy feeding it, so that's going into SEC - Audit Policy.</p>
 
-<h3>the others, briefly</h3>
+<h3>The others, briefly</h3>
 <ul>
-<li><strong>lockout (002):</strong> i caused it with five wrong passwords, then found it the way the help desk would: <code>Search-ADAccount -LockedOut</code> and <code>BadLogonCount</code> on the account. the 4740 lockout event tells you which machine the bad attempts came from, which matters: you check with the user before unlocking, in case it isn't them.</li>
-<li><strong>drive mapping and the department move (004, 005):</strong> moving pshah to sales wasn't finished until GG-HR was removed. leaving old groups behind when people change roles is how privilege creep starts.</li>
-<li><strong>access review (007):</strong> <code>Get-ADGroupMember DL-Share-HR-Modify -Recursive</code> looks through GG-HR to the actual people, which is the answer a manager wants.</li>
-<li><strong>account report (010):</strong> the "inactive for 30 days" search returned five accounts, all with a blank last logon date. the lab is a week old, so blank means never logged on, not idle. Daniel Hughes is the leaver, Emma Patel hasn't started yet, Guest and krbtgt are disabled by design (and krbtgt must never be deleted: it signs every kerberos ticket in the domain), and Liam Brooks was flagged for his manager rather than disabled, because you check before you switch someone off.</li>
+<li><strong>Lockout (002):</strong> I caused it with five wrong passwords, then found it the way the help desk would: <code>Search-ADAccount -LockedOut</code> and <code>BadLogonCount</code> on the account. The 4740 lockout event tells you which machine the bad attempts came from, which matters: you check with the user before unlocking, in case it isn't them.</li>
+<li><strong>Drive mapping and the department move (004, 005):</strong> moving pshah to sales wasn't finished until GG-HR was removed. Leaving old groups behind when people change roles is how privilege creep starts.</li>
+<li><strong>Access review (007):</strong> <code>Get-ADGroupMember DL-Share-HR-Modify -Recursive</code> looks through GG-HR to the actual people, which is the answer a manager wants.</li>
+<li><strong>Account report (010):</strong> the "inactive for 30 days" search returned five accounts, all with a blank last logon date. The lab is a week old, so blank means never logged on, not idle. Daniel Hughes is the leaver, Emma Patel hasn't started yet, Guest and krbtgt are disabled by design (and krbtgt must never be deleted: it signs every Kerberos ticket in the domain), and Liam Brooks was flagged for his manager rather than disabled, because you check before you switch someone off.</li>
 </ul>
-<figure class="shot"><a href="tkt002-locked-out.png"><img src="tkt002-locked-out.png" alt="powershell: Search-ADAccount -LockedOut returns twalker. Get-ADUser twalker shows BadLogonCount 5 and LockedOut True." width="966" height="470" loading="lazy"></a><figcaption>ticket 002: finding the locked account and why it locked (five bad attempts).</figcaption></figure>
-<figure class="shot"><a href="tkt004-s-drive.png"><img src="tkt004-s-drive.png" alt="two file explorer windows side by side. left, signed in as sjones: network locations shows sales (S:). right, signed in as aclarke from it: only the local disk, no S: drive." width="1455" height="642" loading="lazy"></a><figcaption>ticket 004: the S: drive appears for sjones in sales (left) and not for aclarke in it (right).</figcaption></figure>
-<figure class="shot"><a href="tkt010-account-report.png"><img src="tkt010-account-report.png" alt="Search-ADAccount -AccountInactive -TimeSpan 30 days returns guest, krbtgt, liam brooks, daniel hughes and emma patel with blank last logon dates. Search-ADAccount -AccountDisabled returns krbtgt, daniel hughes (in disabled users) and guest." width="1120" height="393" loading="lazy"></a><figcaption>ticket 010: the inactive and disabled account reports.</figcaption></figure>
+<figure class="shot"><a href="tkt002-locked-out.png"><img src="tkt002-locked-out.png" alt="powershell: Search-ADAccount -LockedOut returns twalker. Get-ADUser twalker shows BadLogonCount 5 and LockedOut True." width="966" height="470" loading="lazy"></a><figcaption>Ticket 002: finding the locked account and why it locked (five bad attempts).</figcaption></figure>
+<figure class="shot"><a href="tkt004-s-drive.png"><img src="tkt004-s-drive.png" alt="two file explorer windows side by side. left, signed in as sjones: network locations shows sales (S:). right, signed in as aclarke from it: only the local disk, no S: drive." width="1455" height="642" loading="lazy"></a><figcaption>Ticket 004: the S: drive appears for sjones in sales (left) and not for aclarke in IT (right).</figcaption></figure>
+<figure class="shot"><a href="tkt010-account-report.png"><img src="tkt010-account-report.png" alt="Search-ADAccount -AccountInactive -TimeSpan 30 days returns guest, krbtgt, liam brooks, daniel hughes and emma patel with blank last logon dates. Search-ADAccount -AccountDisabled returns krbtgt, daniel hughes (in disabled users) and guest." width="1120" height="393" loading="lazy"></a><figcaption>Ticket 010: the inactive and disabled account reports.</figcaption></figure>
 
-<h2 id="problems2">15 · what went wrong in part 2</h2>
+<h2 id="problems2">15 · What went wrong in part 2</h2>
 <table>
-<thead><tr><th>problem</th><th>cause</th><th>fix, and what it taught me</th></tr></thead>
+<thead><tr><th>Problem</th><th>Cause</th><th>Fix, and what it taught me</th></tr></thead>
 <tbody>
-<tr><td>users i'd moved still showed in the old ou</td><td>the active directory users and computers window doesn't refresh after powershell changes</td><td>refreshed and checked the account's <code>DistinguishedName</code> in powershell. trust the directory, not the window</td></tr>
-<tr><td>"insufficient privileges" when deleting the old HR ou</td><td>new ous are protected from accidental deletion</td><td>turned the protection off on the object tab, then deleted it. a safety feature, not a permissions problem</td></tr>
-<tr><td>the screen lock gpo didn't show in <code>gpresult</code></td><td>i ran it on the domain controller, which isn't in the workstations ou</td><td>ran it on Target-PC, where it had applied. policy follows the ou it's linked to</td></tr>
-<tr><td>"invalid credentials, delaying next attempt" during the lockout test</td><td>windows 11's own sign-in throttling, separate from the domain lockout policy</td><td>slowed down and watched <code>BadLogonCount</code> on the domain controller. two layers of protection against password guessing</td></tr>
-<tr><td>the trust repair failed with "user name or password is incorrect"</td><td>my admin account had been disabled</td><td>re-enabled it and reset the password, then the repair worked. read the error literally</td></tr>
-<tr><td>my old test password stopped working for resets</td><td>the new policy needs 12+ characters</td><td>used longer passwords from then on. a password policy applies when a password is set, not to existing ones</td></tr>
-<tr><td>resetting a computer account left no event in splunk</td><td>computer account management wasn't being audited</td><td>noted as a gap to add to the audit policy. detections are only as good as the audit policy behind them</td></tr>
+<tr><td>Users I'd moved still showed in the old OU</td><td>The Active Directory Users and Computers window doesn't refresh after PowerShell changes</td><td>Refreshed and checked the account's <code>DistinguishedName</code> in PowerShell. Trust the directory, not the window</td></tr>
+<tr><td>"Insufficient privileges" when deleting the old HR OU</td><td>New OUs are protected from accidental deletion</td><td>Turned the protection off on the Object tab, then deleted it. A safety feature, not a permissions problem</td></tr>
+<tr><td>The screen lock GPO didn't show in <code>gpresult</code></td><td>I ran it on the domain controller, which isn't in the workstations OU</td><td>Ran it on Target-PC, where it had applied. Policy follows the OU it's linked to</td></tr>
+<tr><td>"Invalid credentials, delaying next attempt" during the lockout test</td><td>Windows 11's own sign-in throttling, separate from the domain lockout policy</td><td>Slowed down and watched <code>BadLogonCount</code> on the domain controller. Two layers of protection against password guessing</td></tr>
+<tr><td>The trust repair failed with "user name or password is incorrect"</td><td>My admin account had been disabled</td><td>Re-enabled it and reset the password, then the repair worked. Read the error literally</td></tr>
+<tr><td>My old test password stopped working for resets</td><td>The new policy needs 12+ characters</td><td>Used longer passwords from then on. A password policy applies when a password is set, not to existing ones</td></tr>
+<tr><td>Resetting a computer account left no event in Splunk</td><td>Computer account management wasn't being audited</td><td>Noted as a gap to add to the audit policy. Detections are only as good as the audit policy behind them</td></tr>
 </tbody>
 </table>
 
-<h2 id="next2">16 · what's next, and what part 2 shows</h2>
-<p><strong>part b (next):</strong> turn splunk from somewhere i go looking into something that tells me. alerts for a burst of failed logons (4625, the brute force from part 1), new accounts being created (4720) and accounts locking out (4740), and a small dashboard. i'll also add computer account auditing and find out why my admin account was disabled. after that, a microsoft 365 developer tenant.</p>
-<p>what this part shows an employer:</p>
+<h2 id="next2">16 · What's next, and what part 2 shows</h2>
+<p><strong>Part B (next):</strong> turn Splunk from somewhere I go looking into something that tells me. Alerts for a burst of failed logons (4625, the brute force from part 1), new accounts being created (4720) and accounts locking out (4740), and a small dashboard. I'll also add computer account auditing and find out why my admin account was disabled. After that, a Microsoft 365 developer tenant.</p>
+<p>What this part shows an employer:</p>
 <ul>
-<li>i can do the everyday help desk jobs: password resets, unlocks, starters, leavers, department moves, drive mappings and access reviews, and i know why each step is there.</li>
-<li>i understand how access should be structured in active directory: ous for organising and policy, groups for access, agdlp, and share plus ntfs permissions.</li>
-<li>i can deploy group policy and prove it applied with <code>gpresult</code>, instead of assuming.</li>
-<li>i think about least privilege: i found and removed an ordinary user with admin rights, used a separate admin account, and gave the help desk only what it needs.</li>
-<li>i document as i go: every job went through a ticket log with the cause, the fix and how i confirmed it.</li>
-<li>i troubleshoot from the evidence: checking the problem exists, reading errors literally, and checking the logs.</li>
+<li>I can do the everyday help desk jobs: password resets, unlocks, starters, leavers, department moves, drive mappings and access reviews, and I know why each step is there.</li>
+<li>I understand how access should be structured in Active Directory: OUs for organising and policy, groups for access, AGDLP, and share plus NTFS permissions.</li>
+<li>I can deploy Group Policy and prove it applied with <code>gpresult</code>, instead of assuming.</li>
+<li>I think about least privilege: I found and removed an ordinary user with admin rights, used a separate admin account, and gave the help desk only what it needs.</li>
+<li>I document as I go: every job went through a ticket log with the cause, the fix and how I confirmed it.</li>
+<li>I troubleshoot from the evidence: checking the problem exists, reading errors literally, and checking the logs.</li>
 </ul>
     </article>
-    <p class="proj-back mono"><a href="/#projects">← all projects</a> · <a href="/projects/securing-my-own-ai/">securing my own ai</a> · <a href="/#contact">say hello</a></p>
+    <p class="proj-back mono"><a href="/#projects">← All projects</a> · <a href="/projects/securing-my-own-ai/">Securing my own AI</a> · <a href="/#contact">Say hello</a></p>
   </main>
   <footer class="footer mono">
     <span>© 2026 Bradley McDonald</span>
-    <span>no trackers · <a href="#">back to top ↑</a></span>
+    <span>No trackers · <a href="#">Back to top ↑</a></span>
   </footer>
 </body>
 </html>
